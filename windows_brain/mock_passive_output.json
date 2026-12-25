@@ -1,0 +1,1337 @@
+{
+  "scanId": "0c9e9c25-5674-4295-b7ac-e41128745180",
+  "url": "https://business.site",
+  "start_time": "2026-09-04T22:44:48.125782",
+  "end_time": "2026-09-04T22:44:53.336180",
+  "duration_seconds": 5.21,
+  "tests_run": 10,
+  "total_findings": 38,
+  "findings": [
+    {
+      "id": "a46933f769c1",
+      "module": "test_01_secrets",
+      "title": "Generic High-Entropy Secret Exposed in lazy.min.js",
+      "severity": "high",
+      "confidence": "plausible-unconfirmed",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021",
+      "location": "https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js (line 228)",
+      "evidence": "Matched value: AIza...m-GE\nContext:\n226: m.scheduleSurvey=function(a){if(!Di(a.triggerId))throw Error(\"Invalid triggerId\");Ei(this,a,!0).then(function(b){b({surveyData:null,triggerId:a.triggerId,surveyId:a.surveyIdForTestingMode,surveyError:...\n227: m.registerHelpAction=function(a,b,c){hj().register(a,b,c)};m.executeHelpAction=function(a,b){hj().execute(a,b)};m.isHelpActionApplicable=function(a){return hj().isApplicable(a)};\n228: var ij=function(a,b){if(b.enableFeedback1pEndpoint&&b.enableTestingMode)return a.surveyStartupConfig_=ch(new bh,Yg(!0)),Promise.resolve(a.surveyStartupConfig_);b=new De({serverUrl:b.nonProd?\"https://s...\n229: d})},Ei=function(a,b,c){return ij(a,b).then(function(d){if(Xg(L(d,Wg,1))){d=new De({serverUrl:b.nonProd?\"https://stagingqual-feedback-pa-googleapis.sandbox.google.com\":\"https://feedback-pa.clients6.go...\n230: h=(new Zg).setTriggerId(b.triggerId).setLanguageList(h).setTestingMode(!!b.enableTestingMode);b.surveyIdForTestingMode!=\"\"&&b.surveyIdForTestingMode",
+      "poc": "curl -s 'https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js' | grep -F 'AIza'",
+      "remediation": "Verify if this is a real secret. If so, rotate it and move to a secrets manager.",
+      "detection_method": "Entropy + Context Analysis",
+      "tier": ""
+    },
+    {
+      "id": "7efcc6a5e7d6",
+      "module": "test_01_secrets",
+      "title": "OpenAI API Key Exposed in All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js",
+      "severity": "high",
+      "confidence": "verified-static",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021",
+      "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js (line 277)",
+      "evidence": "Matched value: sk-c...lete\nContext:\n275: `,sl=hn`:host{--_disabled-icon-color: var(--md-icon-button-disabled-icon-color, var(--md-sys-color-on-surface, #1d1b20));--_disabled-icon-opacity: var(--md-icon-button-disabled-icon-opacity, 0.38);--_...\n276: `;let nl=class extends el{getRenderClasses(){return{...super.getRenderClasses(),standard:!0}}};nl.styles=[il,sl],nl=l([on(\"md-icon-button\")],nl);class ol extends Oo{render(){return ro`<slot></slot>`}c...\n277: `;let al=class extends ol{};al.styles=[rl],al=l([on(\"md-icon\")],al);const ll={en:{vertical_10004:\"Business & Industrial\",vertical_10009:\"Home & Garden\",vertical_10011:\"Health\",vertical_10282:\"Building...\n278: <div class=\"container ${o}\">\n279: <input",
+      "poc": "curl -s 'https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js' | grep -F 'sk-c'",
+      "remediation": "Remove the key from source code. Use environment variables or a secrets manager.",
+      "detection_method": "Regex Pattern Match",
+      "tier": ""
+    },
+    {
+      "id": "e75a6fe1d3e2",
+      "module": "test_03_cookies",
+      "title": "No cookies observed on the response",
+      "severity": "info",
+      "confidence": "informational",
+      "cwe": "",
+      "owasp": "",
+      "location": "https://business.site",
+      "evidence": "The response did not set any Set-Cookie headers.",
+      "poc": "curl -Is https://business.site | grep -i 'set-cookie'",
+      "remediation": "No action required.",
+      "detection_method": "Set-Cookie Header Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "990bc0cd8ab3",
+      "module": "test_04_ssl_tls",
+      "title": "OCSP Stapling Not Enabled",
+      "severity": "low",
+      "confidence": "verified-live",
+      "cwe": "CWE-299",
+      "owasp": "A02:2021-Cryptographic Failures",
+      "location": "TLS Handshake business.site:443",
+      "evidence": "The server sent no stapled OCSP response during the TLS handshake (openssl s_client -status reported 'no response sent').",
+      "poc": "openssl s_client -connect business.site:443 -servername business.site -status < /dev/null 2>/dev/null | grep -A5 'OCSP Response'",
+      "remediation": "Enable OCSP stapling on the web server to improve performance and privacy of revocation checks.",
+      "detection_method": "TLS Handshake OCSP Status Probe (openssl -status)",
+      "tier": "hardening"
+    },
+    {
+      "id": "2be2dda484d4",
+      "module": "test_04_ssl_tls",
+      "title": "TLS Server Fingerprint (JA3S)",
+      "severity": "info",
+      "confidence": "verified-live",
+      "cwe": "",
+      "owasp": "",
+      "location": "TLS Handshake business.site:443",
+      "evidence": "JA3S: 907bf3ecef1c987c889946b737b43de8\nJA4S: not implemented by this scout (see 'ja4s' in scan details).",
+      "poc": "openssl s_client -connect business.site:443 -msg -servername business.site",
+      "remediation": "No remediation required; informational fingerprint.",
+      "detection_method": "TLS Handshake Parsing",
+      "tier": ""
+    },
+    {
+      "id": "d71715fe6d50",
+      "module": "test_04_ssl_tls",
+      "title": "ALPN Negotiated",
+      "severity": "info",
+      "confidence": "verified-live",
+      "cwe": "",
+      "owasp": "",
+      "location": "TLS Handshake business.site:443",
+      "evidence": "ALPN protocol negotiated: h2",
+      "poc": "openssl s_client -connect business.site:443 -alpn h2,http/1.1 -servername business.site",
+      "remediation": "No remediation required.",
+      "detection_method": "ALPN Extension Probing",
+      "tier": ""
+    },
+    {
+      "id": "b480a2dd0eac",
+      "module": "test_04_ssl_tls",
+      "title": "DNS CAA Record Present",
+      "severity": "info",
+      "confidence": "verified-live",
+      "cwe": "",
+      "owasp": "",
+      "location": "DNS CAA: business.site",
+      "evidence": "CAA records found: 0 issue \"pki.goog\"",
+      "poc": "dig CAA business.site +short",
+      "remediation": "No remediation required. CAA adds excellent certificate issuance control.",
+      "detection_method": "DNS Query",
+      "tier": ""
+    },
+    {
+      "id": "6d27bedccff4",
+      "module": "test_04_ssl_tls",
+      "title": "DANE (TLSA) Record Present",
+      "severity": "info",
+      "confidence": "verified-live",
+      "cwe": "",
+      "owasp": "",
+      "location": "DNS TLSA: _443._tcp.business.site",
+      "evidence": "TLSA records found: www3.l.google.com.",
+      "poc": "dig TLSA _443._tcp.business.site +short",
+      "remediation": "No remediation required. DANE provides robust certificate validation.",
+      "detection_method": "DNS Query",
+      "tier": ""
+    },
+    {
+      "id": "86f0b5e1eecf",
+      "module": "test_04_ssl_tls",
+      "title": "HTTP/3 (QUIC) Advertised",
+      "severity": "info",
+      "confidence": "verified-static",
+      "cwe": "",
+      "owasp": "",
+      "location": "Header: Alt-Svc",
+      "evidence": "Alt-Svc: h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+      "poc": "curl -I --http3 https://business.site:443",
+      "remediation": "No remediation required. Modern HTTP/3 enhances performance.",
+      "detection_method": "Header Inspection",
+      "tier": ""
+    },
+    {
+      "id": "1f26c327d558",
+      "module": "test_05_security_headers",
+      "title": "HSTS present but missing optimal directives",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-319",
+      "owasp": "A05:2021",
+      "location": "Strict-Transport-Security",
+      "evidence": "Current value: max-age=31536000",
+      "poc": "curl -Is https://business.site | grep -i 'strict-transport-security'",
+      "remediation": "Set to max-age=63072000; includeSubDomains; preload",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "8dbf12cd184a",
+      "module": "test_05_security_headers",
+      "title": "CSP allows 'unsafe-inline'",
+      "severity": "high",
+      "confidence": "verified-live",
+      "cwe": "CWE-79",
+      "owasp": "A03:2021",
+      "location": "Content-Security-Policy",
+      "evidence": "CSP contains 'unsafe-inline': script-src 'report-sample' 'nonce-UegiQ_jSkKNP221YhU7Sqg' 'unsafe-inline' 'strict-dynamic' https: http:;object-src 'none';base-uri 'self';report-uri /en-all/_/BgcMiscSites/cspreport;worker-src blob: '",
+      "poc": "curl -Is https://business.site | grep -i 'content-security-policy'",
+      "remediation": "Remove 'unsafe-inline' and use nonce- or hash-based script/style sources instead.",
+      "detection_method": "CSP Policy Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "021e8cf0343f",
+      "module": "test_05_security_headers",
+      "title": "CSP missing frame-ancestors directive",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-1021",
+      "owasp": "A01:2021",
+      "location": "Content-Security-Policy",
+      "evidence": "No frame-ancestors directive found in CSP.",
+      "poc": "curl -Is https://business.site | grep -i 'content-security-policy'",
+      "remediation": "Add frame-ancestors 'none' or 'self'.",
+      "detection_method": "CSP Policy Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "005bb531e44e",
+      "module": "test_05_security_headers",
+      "title": "Missing Referrer-Policy",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-200",
+      "owasp": "A01:2021",
+      "location": "Referrer-Policy",
+      "evidence": "Header 'Referrer-Policy' is missing.",
+      "poc": "curl -Is https://business.site | grep -i 'referrer-policy'",
+      "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "4583b96b5aae",
+      "module": "test_05_security_headers",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Cross-Origin-Embedder-Policy",
+      "evidence": "Header 'Cross-Origin-Embedder-Policy' is missing.",
+      "poc": "curl -Is https://business.site | grep -i 'Cross-Origin-Embedder-Policy'",
+      "remediation": "Implement Cross-Origin-Embedder-Policy to control cross-origin embedding.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "05e2c446387a",
+      "module": "test_05_security_headers",
+      "title": "Missing Document-Policy",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Document-Policy",
+      "evidence": "Header 'Document-Policy' is missing.",
+      "poc": "curl -Is https://business.site | grep -i 'Document-Policy'",
+      "remediation": "Implement Document-Policy to restrict web platform features.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "a7b951d63362",
+      "module": "test_05_security_headers",
+      "title": "Missing Origin-Agent-Cluster",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Origin-Agent-Cluster",
+      "evidence": "Header 'Origin-Agent-Cluster' is missing.",
+      "poc": "curl -Is https://business.site | grep -i 'Origin-Agent-Cluster'",
+      "remediation": "Implement Origin-Agent-Cluster to enable origin isolation.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "a8df1ba62721",
+      "module": "test_05_security_headers",
+      "title": "Missing X-Permitted-Cross-Domain-Policies",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "X-Permitted-Cross-Domain-Policies",
+      "evidence": "Header is missing.",
+      "poc": "curl -Is https://business.site | grep -i 'x-permitted-cross-domain-policies'",
+      "remediation": "Set to 'none' or 'master-only'.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "52c86248a9e8",
+      "module": "test_05_security_headers",
+      "title": "Server header exposed: ESF",
+      "severity": "low",
+      "confidence": "verified-live",
+      "cwe": "CWE-200",
+      "owasp": "A01:2021",
+      "location": "Server",
+      "evidence": "Server: ESF",
+      "poc": "curl -Is https://business.site | grep -i 'server'",
+      "remediation": "Remove Server header.",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "bad6571ef71e",
+      "module": "test_07_email_security",
+      "title": "DMARC policy set to p=none (monitoring only)",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-290",
+      "owasp": "A07:2021-Identification and Authentication Failures",
+      "location": "DNS TXT: _dmarc.business.site",
+      "evidence": "DMARC record: v=DMARC1; p=none; rua=mailto:mailauth-reports@google.com. p=none takes no enforcement action against spoofed mail -- reports are collected but nothing is blocked or quarantined.",
+      "poc": "dig TXT _dmarc.business.site +short",
+      "remediation": "Move to p=quarantine, and ultimately p=reject, once monitoring confirms legitimate mail flows aren't affected.",
+      "detection_method": "DMARC Policy Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "f980a2f16e00",
+      "module": "test_07_email_security",
+      "title": "DKIM coverage inconclusive (no common selector resolved)",
+      "severity": "info",
+      "confidence": "informational",
+      "cwe": "",
+      "owasp": "",
+      "location": "DNS TXT: business.site (DKIM selectors)",
+      "evidence": "None of the 5 common DKIM selectors checked (default, selector1, selector2, google, dkim) resolved for business.site. This does NOT confirm DKIM is unused -- the domain's actual selector(s) may not be in this list, since selectors are chosen by the sending mail provider and are not discoverable via passive DNS. Manual verification (e.g. inspecting a real email's DKIM-Signature header) is required for a confident answer.",
+      "poc": "dig TXT default._domainkey.business.site +short",
+      "remediation": "Manually confirm DKIM configuration with the domain owner or by inspecting real outbound mail headers; do not treat this scout's silence as confirmation of absence.",
+      "detection_method": "DKIM Selector Probing (best-effort)",
+      "tier": "baseline"
+    },
+    {
+      "id": "beb4e9d76fce",
+      "module": "test_08_cors",
+      "title": "No CORS response headers observed",
+      "severity": "info",
+      "confidence": "informational",
+      "cwe": "",
+      "owasp": "",
+      "location": "https://business.site",
+      "evidence": "No Access-Control-Allow-Origin header was returned for a cross-origin probe request (Origin: https://bravo6-cors-probe.invalid). Cross-origin access is blocked by the browser's default same-origin policy.",
+      "poc": "curl -i -X OPTIONS https://business.site -H 'Origin: https://bravo6-cors-probe.invalid' -H 'Access-Control-Request-Method: GET'",
+      "remediation": "No action required unless cross-origin access is intentionally needed, in which case configure CORS explicitly with an origin allowlist.",
+      "detection_method": "CORS Probe",
+      "tier": "baseline"
+    },
+    {
+      "id": "4edc88501b97",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/webcomponents-loader/webcomponents-loader.c2d124ec303a329ce0922cab21ee908d.gz.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/webcomponents-loader/webcomponents-loader.c2d124ec303a329ce0922cab21ee908d.gz.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/webcomponents-loader/webcomponents-loader.c2d124ec303a329ce0922cab21ee908d.gz.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "68bef45ef441",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script defer=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "34696b5eb325",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.google.com/recaptcha/api.js?render=6Lfz6Z0rAAAAAOtj-FM77_5TIC1qgOzBnS3bzHj1",
+      "evidence": "The page loads a script from a different origin (www.google.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.google.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script async=\"\" defer=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.google.com/recaptcha/api.js?render=6Lfz6Z0rAAAAAOtj-FM77_5TIC1qgOzBnS3bzHj1\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.google.com/recaptcha/api.js?render=6Lfz6Z0rAAAAAOtj-FM77_5TIC1qgOzBnS3bzHj1 | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "993ce9758b5b",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/awmp/bgc_gbp_bootstrapper.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/awmp/bgc_gbp_bootstrapper.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/awmp/bgc_gbp_bootstrapper.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "971525193984",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/awmp/analytics_async.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script async=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/awmp/analytics_async.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/awmp/analytics_async.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "07ab2eed63f9",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/engage/marketing/automation/prod/v1/marketing_analytics_client_grpc.min.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script async=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/engage/marketing/automation/prod/v1/marketing_analytics_client_grpc.min.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/engage/marketing/automation/prod/v1/marketing_analytics_client_grpc.min.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "fc705d261f81",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/marketing-cms/reviewed-scripts/youtube/iframe_api.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/reviewed-scripts/youtube/iframe_api.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/reviewed-scripts/youtube/iframe_api.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "d784101217d2",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/marketing-cms/reviewed-scripts/glue/v27_0/material-components-web.min.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/reviewed-scripts/glue/v27_0/material-components-web.min.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/reviewed-scripts/glue/v27_0/material-components-web.min.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "0b73527d8cec",
+      "module": "test_09_sri",
+      "title": "Cross-origin <script> loaded without Subresource Integrity",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-494",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js",
+      "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script id=\"webpack-js\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js\"></script>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "9b75adf47644",
+      "module": "test_09_sri",
+      "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+      "severity": "low",
+      "confidence": "verified-static",
+      "cwe": "CWE-353",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&lang=en&display=swap",
+      "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link css-async-media-all=\"\" href=\"https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&amp;lang=en&amp;display=swap\" media=\"print\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&amp;lang=en&amp;display=swap | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "b2b3834288c2",
+      "module": "test_09_sri",
+      "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+      "severity": "low",
+      "confidence": "verified-static",
+      "cwe": "CWE-353",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&display=block",
+      "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&amp;display=block\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&display=block | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "980070fa2fff",
+      "module": "test_09_sri",
+      "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+      "severity": "low",
+      "confidence": "verified-static",
+      "cwe": "CWE-353",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0",
+      "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0 | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "f86e2c5dceef",
+      "module": "test_09_sri",
+      "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+      "severity": "low",
+      "confidence": "verified-static",
+      "cwe": "CWE-353",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/glue/v27_0/glue-material.min.css",
+      "evidence": "The page loads a stylesheet from a different origin (www.gstatic.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://www.gstatic.com/glue/v27_0/glue-material.min.css\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/glue/v27_0/glue-material.min.css | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "a82faecc2101",
+      "module": "test_09_sri",
+      "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+      "severity": "low",
+      "confidence": "verified-static",
+      "cwe": "CWE-353",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/icon?family=Material+Icons\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/icon?family=Material+Icons | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "fe2c031b78c2",
+      "module": "test_09_sri",
+      "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+      "severity": "low",
+      "confidence": "verified-static",
+      "cwe": "CWE-353",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.64734b439c7f81620cbfbfaf72d92485.gz.css",
+      "evidence": "The page loads a stylesheet from a different origin (www.gstatic.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link data-cssvarsponyfill=\"true\" href=\"https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.64734b439c7f81620cbfbfaf72d92485.gz.css\" id=\"webpack-css\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.64734b439c7f81620cbfbfaf72d92485.gz.css | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "cf0add4ce0b1",
+      "module": "test_09_sri",
+      "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+      "severity": "low",
+      "confidence": "verified-static",
+      "cwe": "CWE-353",
+      "owasp": "A08:2021-Software and Data Integrity Failures",
+      "location": "https://www.gstatic.com/awmp/glass.css",
+      "evidence": "The page loads a stylesheet from a different origin (www.gstatic.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://www.gstatic.com/awmp/glass.css\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+      "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/awmp/glass.css | openssl dgst -sha384 -binary | openssl base64 -A",
+      "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+      "detection_method": "Cached-HTML Subresource Integrity Analysis",
+      "tier": "hardening"
+    },
+    {
+      "id": "1e33b518fdff",
+      "module": "test_10_hallucinated_deps",
+      "title": "No exposed dependency manifest found",
+      "severity": "info",
+      "confidence": "informational",
+      "cwe": "",
+      "owasp": "",
+      "location": "https://business.site",
+      "evidence": "None of the well-known dependency-manifest paths (/package.json, /requirements.txt, /Pipfile.lock, /package-lock.json, /npm-shrinkwrap.json) returned a parseable manifest from https://business.site. This is the expected, secure-by-default result: the site is not publicly serving its package.json / requirements.txt / lock files, so their declared package names cannot be cross-checked against public registries from outside. This scout has no source-code access -- it can only inspect a manifest that is itself exposed on the web server.",
+      "poc": "curl -sI https://business.site/package.json; curl -sI https://business.site/requirements.txt; curl -sI https://business.site/Pipfile.lock",
+      "remediation": "No action required. Keep build manifests and lock files out of the web root and any static-served directory.",
+      "detection_method": "Exposed manifest probe",
+      "tier": "baseline"
+    }
+  ],
+  "tests": {
+    "test_01_secrets": {
+      "findings": [
+        {
+          "title": "Generic High-Entropy Secret Exposed in lazy.min.js",
+          "severity": "high",
+          "confidence": "plausible-unconfirmed",
+          "cwe": "CWE-798",
+          "owasp": "A07:2021",
+          "location": "https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js (line 228)",
+          "evidence": "Matched value: AIza...m-GE\nContext:\n226: m.scheduleSurvey=function(a){if(!Di(a.triggerId))throw Error(\"Invalid triggerId\");Ei(this,a,!0).then(function(b){b({surveyData:null,triggerId:a.triggerId,surveyId:a.surveyIdForTestingMode,surveyError:...\n227: m.registerHelpAction=function(a,b,c){hj().register(a,b,c)};m.executeHelpAction=function(a,b){hj().execute(a,b)};m.isHelpActionApplicable=function(a){return hj().isApplicable(a)};\n228: var ij=function(a,b){if(b.enableFeedback1pEndpoint&&b.enableTestingMode)return a.surveyStartupConfig_=ch(new bh,Yg(!0)),Promise.resolve(a.surveyStartupConfig_);b=new De({serverUrl:b.nonProd?\"https://s...\n229: d})},Ei=function(a,b,c){return ij(a,b).then(function(d){if(Xg(L(d,Wg,1))){d=new De({serverUrl:b.nonProd?\"https://stagingqual-feedback-pa-googleapis.sandbox.google.com\":\"https://feedback-pa.clients6.go...\n230: h=(new Zg).setTriggerId(b.triggerId).setLanguageList(h).setTestingMode(!!b.enableTestingMode);b.surveyIdForTestingMode!=\"\"&&b.surveyIdForTestingMode!=void 0&&b.enableTestingMode==1&&h.setSurveyId(b.su...",
+          "poc": "curl -s 'https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js' | grep -F 'AIza'",
+          "remediation": "Verify if this is a real secret. If so, rotate it and move to a secrets manager.",
+          "detection_method": "Entropy + Context Analysis"
+        },
+        {
+          "title": "OpenAI API Key Exposed in All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js",
+          "severity": "high",
+          "confidence": "verified-static",
+          "cwe": "CWE-798",
+          "owasp": "A07:2021",
+          "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js (line 277)",
+          "evidence": "Matched value: sk-c...lete\nContext:\n275: `,sl=hn`:host{--_disabled-icon-color: var(--md-icon-button-disabled-icon-color, var(--md-sys-color-on-surface, #1d1b20));--_disabled-icon-opacity: var(--md-icon-button-disabled-icon-opacity, 0.38);--_...\n276: `;let nl=class extends el{getRenderClasses(){return{...super.getRenderClasses(),standard:!0}}};nl.styles=[il,sl],nl=l([on(\"md-icon-button\")],nl);class ol extends Oo{render(){return ro`<slot></slot>`}c...\n277: `;let al=class extends ol{};al.styles=[rl],al=l([on(\"md-icon\")],al);const ll={en:{vertical_10004:\"Business & Industrial\",vertical_10009:\"Home & Garden\",vertical_10011:\"Health\",vertical_10282:\"Building...\n278: <div class=\"container ${o}\">\n279: <input",
+          "poc": "curl -s 'https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js' | grep -F 'sk-c'",
+          "remediation": "Remove the key from source code. Use environment variables or a secrets manager.",
+          "detection_method": "Regex Pattern Match"
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "inline_scripts_scanned": 4,
+        "external_scripts_scanned": 9,
+        "referenced_configs_scanned": 0
+      },
+      "status": "complete",
+      "duration_seconds": 2.1
+    },
+    "test_02_frontend_libs": {
+      "findings": [],
+      "details": {
+        "requests_made": 0,
+        "libraries_detected": 0,
+        "cve_cache_loaded": true
+      },
+      "status": "complete",
+      "duration_seconds": 2.41
+    },
+    "test_03_cookies": {
+      "findings": [
+        {
+          "title": "No cookies observed on the response",
+          "severity": "info",
+          "confidence": "informational",
+          "cwe": "",
+          "owasp": "",
+          "location": "https://business.site",
+          "evidence": "The response did not set any Set-Cookie headers.",
+          "poc": "curl -Is https://business.site | grep -i 'set-cookie'",
+          "remediation": "No action required.",
+          "detection_method": "Set-Cookie Header Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "cookies_analyzed": 0
+      },
+      "status": "complete",
+      "duration_seconds": 0.0
+    },
+    "test_04_ssl_tls": {
+      "findings": [
+        {
+          "title": "OCSP Stapling Not Enabled",
+          "severity": "low",
+          "confidence": "verified-live",
+          "cwe": "CWE-299",
+          "owasp": "A02:2021-Cryptographic Failures",
+          "location": "TLS Handshake business.site:443",
+          "evidence": "The server sent no stapled OCSP response during the TLS handshake (openssl s_client -status reported 'no response sent').",
+          "poc": "openssl s_client -connect business.site:443 -servername business.site -status < /dev/null 2>/dev/null | grep -A5 'OCSP Response'",
+          "remediation": "Enable OCSP stapling on the web server to improve performance and privacy of revocation checks.",
+          "detection_method": "TLS Handshake OCSP Status Probe (openssl -status)",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "TLS Server Fingerprint (JA3S)",
+          "severity": "info",
+          "confidence": "verified-live",
+          "cwe": "",
+          "owasp": "",
+          "location": "TLS Handshake business.site:443",
+          "evidence": "JA3S: 907bf3ecef1c987c889946b737b43de8\nJA4S: not implemented by this scout (see 'ja4s' in scan details).",
+          "poc": "openssl s_client -connect business.site:443 -msg -servername business.site",
+          "remediation": "No remediation required; informational fingerprint.",
+          "detection_method": "TLS Handshake Parsing"
+        },
+        {
+          "title": "ALPN Negotiated",
+          "severity": "info",
+          "confidence": "verified-live",
+          "cwe": "",
+          "owasp": "",
+          "location": "TLS Handshake business.site:443",
+          "evidence": "ALPN protocol negotiated: h2",
+          "poc": "openssl s_client -connect business.site:443 -alpn h2,http/1.1 -servername business.site",
+          "remediation": "No remediation required.",
+          "detection_method": "ALPN Extension Probing"
+        },
+        {
+          "title": "DNS CAA Record Present",
+          "severity": "info",
+          "confidence": "verified-live",
+          "cwe": "",
+          "owasp": "",
+          "location": "DNS CAA: business.site",
+          "evidence": "CAA records found: 0 issue \"pki.goog\"",
+          "poc": "dig CAA business.site +short",
+          "remediation": "No remediation required. CAA adds excellent certificate issuance control.",
+          "detection_method": "DNS Query"
+        },
+        {
+          "title": "DANE (TLSA) Record Present",
+          "severity": "info",
+          "confidence": "verified-live",
+          "cwe": "",
+          "owasp": "",
+          "location": "DNS TLSA: _443._tcp.business.site",
+          "evidence": "TLSA records found: www3.l.google.com.",
+          "poc": "dig TLSA _443._tcp.business.site +short",
+          "remediation": "No remediation required. DANE provides robust certificate validation.",
+          "detection_method": "DNS Query"
+        },
+        {
+          "title": "HTTP/3 (QUIC) Advertised",
+          "severity": "info",
+          "confidence": "verified-static",
+          "cwe": "",
+          "owasp": "",
+          "location": "Header: Alt-Svc",
+          "evidence": "Alt-Svc: h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "poc": "curl -I --http3 https://business.site:443",
+          "remediation": "No remediation required. Modern HTTP/3 enhances performance.",
+          "detection_method": "Header Inspection"
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "openssl_available": true,
+        "dig_available": true,
+        "context": "external",
+        "certificate": {
+          "subject": "commonName=*.business.site",
+          "issuer": "countryName=US, organizationName=Google Trust Services, commonName=WR2",
+          "not_before": "2026-08-10T08:37:49+00:00",
+          "not_after": "2026-11-02T08:37:48+00:00",
+          "days_until_expiry": 58,
+          "san_dns": [
+            "*.business.site",
+            "business.site",
+            "negocio.site",
+            "*.negocio.site"
+          ],
+          "cn": "*.business.site",
+          "hostname_match": true,
+          "self_signed": false,
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "weak_signature": false,
+          "key_size": 256,
+          "key_type": "ecdsa",
+          "must_staple": false,
+          "cert_scts": 2
+        },
+        "ocsp_stapling": false,
+        "ct_scts_total": 2,
+        "protocols": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ],
+        "ja3s": "907bf3ecef1c987c889946b737b43de8",
+        "ja4s": "not_implemented",
+        "session_resumption": false,
+        "alpn": [
+          "h2"
+        ],
+        "mixed_content_count": 0
+      },
+      "status": "complete",
+      "duration_seconds": 3.35
+    },
+    "test_05_security_headers": {
+      "findings": [
+        {
+          "title": "HSTS present but missing optimal directives",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-319",
+          "owasp": "A05:2021",
+          "location": "Strict-Transport-Security",
+          "evidence": "Current value: max-age=31536000",
+          "poc": "curl -Is https://business.site | grep -i 'strict-transport-security'",
+          "remediation": "Set to max-age=63072000; includeSubDomains; preload",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "CSP allows 'unsafe-inline'",
+          "severity": "high",
+          "confidence": "verified-live",
+          "cwe": "CWE-79",
+          "owasp": "A03:2021",
+          "location": "Content-Security-Policy",
+          "evidence": "CSP contains 'unsafe-inline': script-src 'report-sample' 'nonce-UegiQ_jSkKNP221YhU7Sqg' 'unsafe-inline' 'strict-dynamic' https: http:;object-src 'none';base-uri 'self';report-uri /en-all/_/BgcMiscSites/cspreport;worker-src blob: '",
+          "poc": "curl -Is https://business.site | grep -i 'content-security-policy'",
+          "remediation": "Remove 'unsafe-inline' and use nonce- or hash-based script/style sources instead.",
+          "detection_method": "CSP Policy Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "CSP missing frame-ancestors directive",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-1021",
+          "owasp": "A01:2021",
+          "location": "Content-Security-Policy",
+          "evidence": "No frame-ancestors directive found in CSP.",
+          "poc": "curl -Is https://business.site | grep -i 'content-security-policy'",
+          "remediation": "Add frame-ancestors 'none' or 'self'.",
+          "detection_method": "CSP Policy Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Missing Referrer-Policy",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-200",
+          "owasp": "A01:2021",
+          "location": "Referrer-Policy",
+          "evidence": "Header 'Referrer-Policy' is missing.",
+          "poc": "curl -Is https://business.site | grep -i 'referrer-policy'",
+          "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Missing Cross-Origin-Embedder-Policy",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Cross-Origin-Embedder-Policy",
+          "evidence": "Header 'Cross-Origin-Embedder-Policy' is missing.",
+          "poc": "curl -Is https://business.site | grep -i 'Cross-Origin-Embedder-Policy'",
+          "remediation": "Implement Cross-Origin-Embedder-Policy to control cross-origin embedding.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Document-Policy",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Document-Policy",
+          "evidence": "Header 'Document-Policy' is missing.",
+          "poc": "curl -Is https://business.site | grep -i 'Document-Policy'",
+          "remediation": "Implement Document-Policy to restrict web platform features.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Origin-Agent-Cluster",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Origin-Agent-Cluster",
+          "evidence": "Header 'Origin-Agent-Cluster' is missing.",
+          "poc": "curl -Is https://business.site | grep -i 'Origin-Agent-Cluster'",
+          "remediation": "Implement Origin-Agent-Cluster to enable origin isolation.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing X-Permitted-Cross-Domain-Policies",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "X-Permitted-Cross-Domain-Policies",
+          "evidence": "Header is missing.",
+          "poc": "curl -Is https://business.site | grep -i 'x-permitted-cross-domain-policies'",
+          "remediation": "Set to 'none' or 'master-only'.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Server header exposed: ESF",
+          "severity": "low",
+          "confidence": "verified-live",
+          "cwe": "CWE-200",
+          "owasp": "A01:2021",
+          "location": "Server",
+          "evidence": "Server: ESF",
+          "poc": "curl -Is https://business.site | grep -i 'server'",
+          "remediation": "Remove Server header.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "site_categories": [],
+        "is_sensitive_context": false,
+        "is_api": false,
+        "is_cdn": false
+      },
+      "status": "complete",
+      "duration_seconds": 0.0
+    },
+    "test_06_info_disclosure": {
+      "findings": [],
+      "details": {
+        "requests_made": 23,
+        "info": "Info disclosure scan completed successfully."
+      },
+      "status": "complete",
+      "duration_seconds": 2.72
+    },
+    "test_07_email_security": {
+      "findings": [
+        {
+          "title": "DMARC policy set to p=none (monitoring only)",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-290",
+          "owasp": "A07:2021-Identification and Authentication Failures",
+          "location": "DNS TXT: _dmarc.business.site",
+          "evidence": "DMARC record: v=DMARC1; p=none; rua=mailto:mailauth-reports@google.com. p=none takes no enforcement action against spoofed mail -- reports are collected but nothing is blocked or quarantined.",
+          "poc": "dig TXT _dmarc.business.site +short",
+          "remediation": "Move to p=quarantine, and ultimately p=reject, once monitoring confirms legitimate mail flows aren't affected.",
+          "detection_method": "DMARC Policy Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "DKIM coverage inconclusive (no common selector resolved)",
+          "severity": "info",
+          "confidence": "informational",
+          "cwe": "",
+          "owasp": "",
+          "location": "DNS TXT: business.site (DKIM selectors)",
+          "evidence": "None of the 5 common DKIM selectors checked (default, selector1, selector2, google, dkim) resolved for business.site. This does NOT confirm DKIM is unused -- the domain's actual selector(s) may not be in this list, since selectors are chosen by the sending mail provider and are not discoverable via passive DNS. Manual verification (e.g. inspecting a real email's DKIM-Signature header) is required for a confident answer.",
+          "poc": "dig TXT default._domainkey.business.site +short",
+          "remediation": "Manually confirm DKIM configuration with the domain owner or by inspecting real outbound mail headers; do not treat this scout's silence as confirmation of absence.",
+          "detection_method": "DKIM Selector Probing (best-effort)",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "domain_checked": "business.site"
+      },
+      "status": "complete",
+      "duration_seconds": 0.29
+    },
+    "test_08_cors": {
+      "findings": [
+        {
+          "title": "No CORS response headers observed",
+          "severity": "info",
+          "confidence": "informational",
+          "cwe": "",
+          "owasp": "",
+          "location": "https://business.site",
+          "evidence": "No Access-Control-Allow-Origin header was returned for a cross-origin probe request (Origin: https://bravo6-cors-probe.invalid). Cross-origin access is blocked by the browser's default same-origin policy.",
+          "poc": "curl -i -X OPTIONS https://business.site -H 'Origin: https://bravo6-cors-probe.invalid' -H 'Access-Control-Request-Method: GET'",
+          "remediation": "No action required unless cross-origin access is intentionally needed, in which case configure CORS explicitly with an origin allowlist.",
+          "detection_method": "CORS Probe",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 1
+      },
+      "status": "complete",
+      "duration_seconds": 0.47
+    },
+    "test_09_sri": {
+      "findings": [
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/webcomponents-loader/webcomponents-loader.c2d124ec303a329ce0922cab21ee908d.gz.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/webcomponents-loader/webcomponents-loader.c2d124ec303a329ce0922cab21ee908d.gz.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/webcomponents-loader/webcomponents-loader.c2d124ec303a329ce0922cab21ee908d.gz.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script defer=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/feedback/js/help/prod/service/lazy.min.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.google.com/recaptcha/api.js?render=6Lfz6Z0rAAAAAOtj-FM77_5TIC1qgOzBnS3bzHj1",
+          "evidence": "The page loads a script from a different origin (www.google.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.google.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script async=\"\" defer=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.google.com/recaptcha/api.js?render=6Lfz6Z0rAAAAAOtj-FM77_5TIC1qgOzBnS3bzHj1\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.google.com/recaptcha/api.js?render=6Lfz6Z0rAAAAAOtj-FM77_5TIC1qgOzBnS3bzHj1 | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/awmp/bgc_gbp_bootstrapper.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/awmp/bgc_gbp_bootstrapper.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/awmp/bgc_gbp_bootstrapper.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/awmp/analytics_async.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script async=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/awmp/analytics_async.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/awmp/analytics_async.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/engage/marketing/automation/prod/v1/marketing_analytics_client_grpc.min.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script async=\"\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/engage/marketing/automation/prod/v1/marketing_analytics_client_grpc.min.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/engage/marketing/automation/prod/v1/marketing_analytics_client_grpc.min.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/marketing-cms/reviewed-scripts/youtube/iframe_api.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/reviewed-scripts/youtube/iframe_api.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/reviewed-scripts/youtube/iframe_api.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/marketing-cms/reviewed-scripts/glue/v27_0/material-components-web.min.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/reviewed-scripts/glue/v27_0/material-components-web.min.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/reviewed-scripts/glue/v27_0/material-components-web.min.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin <script> loaded without Subresource Integrity",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-494",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js",
+          "evidence": "The page loads a script from a different origin (www.gstatic.com) with no integrity attribute, so the browser executes whatever bytes that host returns. If www.gstatic.com -- or anything on the path between it and the visitor -- is compromised, attacker-controlled JavaScript runs with the full privileges of this page (DOM access, cookies, tokens). Tag: <script id=\"webpack-js\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" src=\"https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js\"></script>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.9f4d94ceef8918665d449b5cd9a6e59f.gz.js | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <script> tag; regenerate the hash whenever the pinned version changes, or self-host the script so it is same-origin.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&lang=en&display=swap",
+          "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link css-async-media-all=\"\" href=\"https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&amp;lang=en&amp;display=swap\" media=\"print\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&amp;lang=en&amp;display=swap | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&display=block",
+          "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&amp;display=block\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&display=block | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&lang=en&display=swap",
+          "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&amp;lang=en&amp;display=swap\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Google+Sans+Text:400,500,700,400i,500i,700i|Google+Sans+Display:400,500,700|Product+Sans:400&amp;lang=en&amp;display=swap | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&display=block",
+          "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&amp;display=block\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@24,400,0..1,0,100&display=block | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0",
+          "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0 | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/glue/v27_0/glue-material.min.css",
+          "evidence": "The page loads a stylesheet from a different origin (www.gstatic.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://www.gstatic.com/glue/v27_0/glue-material.min.css\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/glue/v27_0/glue-material.min.css | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://fonts.googleapis.com/icon?family=Material+Icons",
+          "evidence": "The page loads a stylesheet from a different origin (fonts.googleapis.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://fonts.googleapis.com/icon?family=Material+Icons\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://fonts.googleapis.com/icon?family=Material+Icons | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.64734b439c7f81620cbfbfaf72d92485.gz.css",
+          "evidence": "The page loads a stylesheet from a different origin (www.gstatic.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link data-cssvarsponyfill=\"true\" href=\"https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.64734b439c7f81620cbfbfaf72d92485.gz.css\" id=\"webpack-css\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/marketing-cms/ads/resource/00000188-911b-d8f4-a3ae-bb7b1ef50000/styles/default/All.min.64734b439c7f81620cbfbfaf72d92485.gz.css | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Cross-origin stylesheet loaded without Subresource Integrity",
+          "severity": "low",
+          "confidence": "verified-static",
+          "cwe": "CWE-353",
+          "owasp": "A08:2021-Software and Data Integrity Failures",
+          "location": "https://www.gstatic.com/awmp/glass.css",
+          "evidence": "The page loads a stylesheet from a different origin (www.gstatic.com) with no integrity attribute. A compromised replacement cannot execute arbitrary JavaScript, but CSS-based attacks are real: attribute-selector rules plus background-image requests can exfiltrate the values of form fields and hidden tokens, and injected @import / content rules can deface or overlay the page. Tag: <link href=\"https://www.gstatic.com/awmp/glass.css\" nonce=\"UegiQ_jSkKNP221YhU7Sqg\" rel=\"stylesheet\"/>",
+          "poc": "# Compute the hash to pin, then add it to the tag:\ncurl -sL https://www.gstatic.com/awmp/glass.css | openssl dgst -sha384 -binary | openssl base64 -A",
+          "remediation": "Add integrity=\"sha384-<hash>\" and crossorigin=\"anonymous\" to the <link rel=\"stylesheet\"> tag, or self-host the stylesheet.",
+          "detection_method": "Cached-HTML Subresource Integrity Analysis",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "script_link_tags_seen": 18,
+        "cross_origin_resources": 18,
+        "same_origin_skipped": 0
+      },
+      "status": "complete",
+      "duration_seconds": 0.03
+    },
+    "test_10_hallucinated_deps": {
+      "findings": [
+        {
+          "title": "No exposed dependency manifest found",
+          "severity": "info",
+          "confidence": "informational",
+          "cwe": "",
+          "owasp": "",
+          "location": "https://business.site",
+          "evidence": "None of the well-known dependency-manifest paths (/package.json, /requirements.txt, /Pipfile.lock, /package-lock.json, /npm-shrinkwrap.json) returned a parseable manifest from https://business.site. This is the expected, secure-by-default result: the site is not publicly serving its package.json / requirements.txt / lock files, so their declared package names cannot be cross-checked against public registries from outside. This scout has no source-code access -- it can only inspect a manifest that is itself exposed on the web server.",
+          "poc": "curl -sI https://business.site/package.json; curl -sI https://business.site/requirements.txt; curl -sI https://business.site/Pipfile.lock",
+          "remediation": "No action required. Keep build manifests and lock files out of the web root and any static-served directory.",
+          "detection_method": "Exposed manifest probe",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 5,
+        "registry_lookups_made": 0,
+        "manifest_found": null,
+        "paths_probed": [
+          "/package.json",
+          "/requirements.txt",
+          "/Pipfile.lock",
+          "/package-lock.json",
+          "/npm-shrinkwrap.json"
+        ]
+      },
+      "status": "complete",
+      "duration_seconds": 3.18
+    }
+  },
+  "waf": null,
+  "page_is_representative": true,
+  "errors": [],
+  "errors_count": 0,
+  "deduplicated_count": 2,
+  "summary": {
+    "critical": 0,
+    "high": 3,
+    "medium": 13,
+    "low": 13,
+    "info": 9
+  },
+  "score": 23,
+  "raw_score": 23.0,
+  "grade": "F",
+  "grade_reliable": true,
+  "coverage_note": null,
+  "metrics": {
+    "http_requests": 39,
+    "cache_hits": 9,
+    "modules_executed": 10,
+    "errors": [],
+    "base_url_gets": 1,
+    "cache_reads": 6
+  }
+}
