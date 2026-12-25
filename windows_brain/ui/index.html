@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <title>VEXORA — Security Recon</title>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+</head>
+<body>
+  <!-- Simple Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">V</div>
+      <span class="brand-name">VEXORA</span>
+    </div>
+
+    <nav class="nav" id="topNav">
+      <button type="button" class="nav-btn active" data-view="scan">Scan</button>
+      <button type="button" class="nav-btn" data-view="results">Results</button>
+      <button type="button" class="nav-btn" data-view="labs">Labs</button>
+      <button type="button" class="nav-btn" data-view="benchmarks">Paper Table</button>
+    </nav>
+
+    <div class="status-pill" id="globalStatus">
+      <span class="dot"></span>
+      <span id="globalStatusText">Ready</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: SIMPLE SCAN ==================== -->
+    <section class="view active" id="view-scan">
+      <div class="hero">
+        <h1>Run a Security Recon Scan</h1>
+        <p>Pick a target, choose a scan type, and click Start. Everything else is handled automatically.</p>
+      </div>
+
+      <div class="scan-card">
+        <!-- Step 1 -->
+        <div class="step-block">
+          <div class="step-label"><span>1</span> Target URL or IP</div>
+          <input id="inTarget" class="big-input" type="text" placeholder="http://172.19.0.1:8888" value="http://172.19.0.1:8888" />
+          <div class="quick-picks" id="quickPicks">
+            <button type="button" class="pill-pick" data-preset="mega_vulnlab">VEXORA Lab</button>
+            <button type="button" class="pill-pick" data-preset="nexuscorp">NexusCorp</button>
+            <button type="button" class="pill-pick" data-preset="juiceshop">Juice Shop</button>
+            <button type="button" class="pill-pick" data-preset="dvwa">DVWA</button>
+            <button type="button" class="pill-pick" data-preset="webgoat">WebGoat</button>
+            <button type="button" class="pill-pick" data-preset="vampi">VAmPI</button>
+            <button type="button" class="pill-pick ghost-pick" data-goto="labs">More labs →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-block">
+          <div class="step-label"><span>2</span> Scan Type</div>
+          <div class="mode-cards" id="modeCards">
+            <button type="button" class="mode-card" data-mode="quick">
+              <strong>Quick Check</strong>
+              <span>Ports &amp; tech stack only</span>
+            </button>
+            <button type="button" class="mode-card active" data-mode="standard">
+              <strong>Standard Scan</strong>
+              <span>Full active recon (recommended)</span>
+            </button>
+            <button type="button" class="mode-card" data-mode="full">
+              <strong>Full Scan</strong>
+              <span>Passive triage + active recon</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Advanced Drawer (Collapsed by default) -->
+        <details class="advanced-box" id="advancedBox">
+          <summary>Advanced options</summary>
+          <div class="adv-grid">
+            <div class="field">
+              <label for="inPreset">All Target Presets</label>
+              <select id="inPreset">
+                <option value="">Custom target</option>
+                <option value="mega_vulnlab">VEXORA VulnLab (--lab)</option>
+                <option value="nexuscorp">NexusCorp Enterprise (L1 + L2A)</option>
+                <option value="vampi">VAmPI (Flask REST API)</option>
+                <option value="dvwa">DVWA (Apache / PHP)</option>
+                <option value="webgoat">OWASP WebGoat (Java / Spring)</option>
+                <option value="juiceshop">OWASP Juice Shop (Angular SPA)</option>
+                <option value="mutillidae">OWASP Mutillidae II (PHP Unauth)</option>
+                <option value="dvga">DVGA (GraphQL API)</option>
+                <option value="dvna">Appsecco DVNA (Node.js SSR)</option>
+                <option value="httpd_2449">Vulhub Apache 2.4.49 (Real CVE)</option>
+                <option value="metasploitable2">Metasploitable 2 (Multi-Port)</option>
+                <option value="genetec">Genetec VDP (public)</option>
+                <option value="stadler">Stadler Rail VDP (public)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inHost">Host / IP for Nmap (blank skips Nmap)</label>
+              <input id="inHost" type="text" value="172.19.0.1" />
+            </div>
+            <div class="field">
+              <label for="inDomain">Subdomain Domain (optional)</label>
+              <input id="inDomain" type="text" value="" placeholder="Leave blank for local labs" />
+            </div>
+            <div class="field">
+              <label for="inPassive">Passive Report JSON</label>
+              <select id="inPassive"></select>
+            </div>
+            <div class="field">
+              <label for="inHttpxLimit">Max Live Targets (httpx)</label>
+              <input id="inHttpxLimit" type="number" min="1" max="500" value="30" />
+            </div>
+            <div class="adv-checks">
+              <label><input id="inUseLabFlag" type="checkbox" /> Use built-in <code>--lab</code></label>
+              <label><input id="inWebOnly" type="checkbox" /> Web only (skip Nmap)</label>
+            </div>
+          </div>
+        </details>
+
+        <!-- Step 3: Action -->
+        <div class="action-row">
+          <button id="btnLaunch" class="btn-start" type="button">&#9654; Start Scan</button>
+          <button id="btnStop" class="btn-stop" type="button" style="display:none;">&#9632; Stop Scan</button>
+        </div>
+
+        <div class="env-hint" id="envHint">Local AI ready · Kali MCP connected</div>
+      </div>
+
+      <!-- Clean Live Progress Panel (visible when running or right after a scan) -->
+      <div class="progress-card" id="progressCard" style="display:none;">
+        <div class="progress-head">
+          <strong id="progressTitle">Scanning...</strong>
+          <span id="progressMeta" class="mono-muted">Starting</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="mini-steps" id="miniSteps">
+          <span data-stage="triage">Triage</span>
+          <span data-stage="subfinder">Subdomains</span>
+          <span data-stage="nmap">Ports</span>
+          <span data-stage="whatweb">Tech</span>
+          <span data-stage="httpx">Live</span>
+          <span data-stage="katana">Crawl</span>
+          <span data-stage="dirsearch">Paths</span>
+          <span data-stage="secretfinder">Secrets</span>
+          <span data-stage="merge">Summary</span>
+        </div>
+        <div class="progress-foot">
+          <span id="progressLastLine" class="mono-muted">Waiting for output...</span>
+          <button id="btnOpenResults" class="link-btn" type="button" style="display:none;">Open Results →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CLEAN RESULTS ==================== -->
+    <section class="view" id="view-results">
+      <div class="results-top">
+        <div>
+          <h2>Scan Results</h2>
+          <p class="sub" id="resultsSubtitle">Select a completed scan to inspect findings.</p>
+        </div>
+        <div class="results-picker">
+          <select id="runSelect" class="clean-select"></select>
+          <button id="btnRefreshRuns" class="btn-subtle" type="button">Refresh</button>
+          <button id="btnDownloadJson" class="btn-subtle" type="button">Export JSON</button>
+        </div>
+      </div>
+
+      <!-- Only 4 Simple Numbers (was 6 dense pairs) -->
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num" id="statServices">-</div><div class="stat-lbl">Open Ports</div></div>
+        <div class="stat-box"><div class="stat-num" id="statUrls">-</div><div class="stat-lbl">URLs Found</div></div>
+        <div class="stat-box"><div class="stat-num" id="statPaths">-</div><div class="stat-lbl">Hidden Paths</div></div>
+        <div class="stat-box accent"><div class="stat-num" id="statSecrets">-</div><div class="stat-lbl">Secrets Flagged</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-subtab="findings">Findings</button>
+          <button type="button" class="sub-tab" data-subtab="ai">AI Summary</button>
+          <button type="button" class="sub-tab" data-subtab="graph">Attack Map</button>
+          <button type="button" class="sub-tab" data-subtab="log">Live Log</button>
+          <button type="button" class="sub-tab" data-subtab="raw">JSON</button>
+        </div>
+
+        <div class="sub-pane active" id="sub-findings">
+          <div class="filter-bar">
+            <div id="catPills" class="pill-row"></div>
+            <input id="surfaceSearch" class="clean-input" type="text" placeholder="Search findings..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:160px;">Type</th>
+                  <th>Target / Path</th>
+                  <th style="width:220px;">Details</th>
+                </tr>
+              </thead>
+              <tbody id="surfaceTableBody">
+                <tr><td colspan="3" class="empty">No findings yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-pane" id="sub-ai">
+          <div id="decisionsList" class="ai-list"></div>
+        </div>
+
+        <div class="sub-pane" id="sub-graph">
+          <div class="graph-wrap">
+            <canvas id="graphCanvas"></canvas>
+            <div id="graphTooltip" class="graph-tooltip"></div>
+            <div id="graphLegend" class="graph-legend"></div>
+          </div>
+        </div>
+
+        <div class="sub-pane" id="sub-log">
+          <div class="log-toolbar">
+            <span class="mono-muted">Live console output</span>
+            <button id="btnClearLog" class="btn-subtle" type="button">Clear</button>
+          </div>
+          <div id="consoleBox" class="console-box"></div>
+        </div>
+
+        <div class="sub-pane" id="sub-raw">
+          <pre id="rawJsonPre" class="json-pre">No scan selected.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LABS ==================== -->
+    <section class="view" id="view-labs">
+      <div class="results-top">
+        <div>
+          <h2>Practice Labs</h2>
+          <p class="sub">Start one lab at a time, then click <strong>Scan This Lab</strong> to jump straight to the scanner.</p>
+        </div>
+        <button id="btnRefreshLabs" class="btn-subtle" type="button">Refresh</button>
+      </div>
+      <div id="labsGrid" class="labs-grid">
+        <div class="empty">Loading labs...</div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: BENCHMARKS (PAPER TABLE) ==================== -->
+    <section class="view" id="view-benchmarks">
+      <div class="results-top">
+        <div>
+          <h2>Research Paper Results</h2>
+          <p class="sub">All verified multi-lab benchmark runs (click any row to view its findings).</p>
+        </div>
+        <button id="btnRefreshBench" class="btn-subtle" type="button">Refresh</button>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num" id="bCount">-</div><div class="stat-lbl">Labs Tested</div></div>
+        <div class="stat-box"><div class="stat-num" id="bTools">-</div><div class="stat-lbl">Tools Succeeded</div></div>
+        <div class="stat-box"><div class="stat-num" id="bTime">-</div><div class="stat-lbl">Total Time</div></div>
+        <div class="stat-box accent"><div class="stat-num" id="bTokens">-</div><div class="stat-lbl">AI Tokens Used</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap tall">
+          <table>
+            <thead>
+              <tr>
+                <th>Lab</th>
+                <th>Tools</th>
+                <th>Time</th>
+                <th>URLs (In-Origin)</th>
+                <th>Forms</th>
+                <th>Paths</th>
+                <th>Secrets</th>
+                <th>Graph</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="benchTableBody">
+              <tr><td colspan="9" class="empty">Loading benchmarks...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
