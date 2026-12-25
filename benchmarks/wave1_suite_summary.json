@@ -1,0 +1,1597 @@
+[
+  {
+    "key": "vampi",
+    "name": "VAmPI (Python/Flask REST API + OpenAPI 3.0)",
+    "kind": "docker",
+    "image": "erev0s/vampi:latest",
+    "scan_url": "http://172.19.0.1:5000",
+    "target_ports_expected": [
+      5000
+    ],
+    "skip_triage": true,
+    "passive_source": null,
+    "started_utc": "2026-12-25T05:25:34.818206+00:00",
+    "image_id": "sha256:d3d562f8fc1660767228018cc9f48a26782321a3f142f319b13592061284bd71 [\"erev0s/vampi@sha256:d3d562f8fc1660767228018cc9f48a26782321a3f142f319b13592061284bd71\"]",
+    "container_id": "15f8182d2d91",
+    "container_created_utc": "2026-12-25T05:25:35.199138+00:00",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Server": "Werkzeug/2.2.3 Python/3.11.18",
+        "Date": "Fri, 25 Dec 2026 05:25:37 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "271",
+        "Connection": "close"
+      },
+      "body_len": 271,
+      "body_sample": "{ \"message\": \"VAmPI the Vulnerable API\", \"help\": \"VAmPI is a vulnerable on purpose API. It was created in order to evaluate the efficiency of third party tools in identifying vulnerabilities in APIs but it can also be used in learning/teaching purposes.\", \"vulnerable\":1}"
+    },
+    "init_hook_result": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Server": "Werkzeug/2.2.3 Python/3.11.18",
+        "Date": "Fri, 25 Dec 2026 05:25:37 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "36",
+        "Connection": "close"
+      },
+      "body_len": 36,
+      "body_sample": "{ \"message\": \"Database populated.\" }"
+    },
+    "pre_scan_challenges": {
+      "note": "Lab has no built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798176344_b6e987",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T05:30:00.558344+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 263.25,
+      "stage_durations_seconds": {
+        "nmap": 32.17,
+        "post_nmap": 34.05,
+        "whatweb": 15.39,
+        "httpx": 10.43,
+        "post_httpx": 19.05,
+        "katana": 17.28,
+        "post_katana": 8.79,
+        "dirsearch": 56.67,
+        "post_dirsearch": 14.48,
+        "secretfinder": 9.25,
+        "post_secretfinder": null,
+        "post_recon": null,
+        "merge": 2.54
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 2340,
+        "completion_tokens": 809,
+        "total_tokens": 3149,
+        "cached_prompt_tokens": 25,
+        "per_call": [
+          {
+            "prompt_tokens": 492,
+            "completion_tokens": 318,
+            "total_tokens": 810,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 293,
+            "completion_tokens": 166,
+            "total_tokens": 459,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 325,
+            "completion_tokens": 58,
+            "total_tokens": 383,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 461,
+            "completion_tokens": 115,
+            "total_tokens": 576,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 769,
+            "completion_tokens": 152,
+            "total_tokens": 921,
+            "cached_prompt_tokens": 5
+          }
+        ]
+      }
+    },
+    "counts": {
+      "services": 7,
+      "web_technologies": 2,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 1,
+      "urls_with_params": 0,
+      "forms": 0,
+      "unique_params": 0,
+      "hidden_interesting_paths": 3,
+      "pii_sensitive_endpoints": 1,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "5 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 7,
+      "target_container_ports": [
+        {
+          "port": 5000,
+          "service": "http",
+          "raw_version": "Werkzeug httpd 2.2.3"
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": [
+        {
+          "port": 3000,
+          "service": "ppp"
+        }
+      ]
+    },
+    "url_origin_audit": {
+      "total_crawled": 1,
+      "same_origin_count": 1,
+      "external_count": 0,
+      "same_origin_hosts": {
+        "172.19.0.1:5000": 1
+      },
+      "external_hosts_top10": {},
+      "same_origin_sample": [
+        "http://172.19.0.1:5000"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Python",
+        "version": "3.11.18",
+        "version_raw": "3.11.18",
+        "version_known": true
+      },
+      {
+        "name": "Werkzeug",
+        "version": "2.2.3",
+        "version_raw": "2.2.3",
+        "version_known": true
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:5000",
+        "status_code": 200,
+        "title": "",
+        "technologies": [
+          "Flask:2.2.3",
+          "Python:3.11.18"
+        ],
+        "content_length": 271
+      }
+    ],
+    "forms": [],
+    "hidden_paths_summary": {
+      "total_paths": 4,
+      "interesting_count": 3,
+      "sensitive_count": 1,
+      "interesting_sample": [
+        "/console",
+        "/openapi.json",
+        "/ui/"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 81,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 0,
+      "sqli": 0,
+      "xss": 0,
+      "ssrf": 0,
+      "path_traversal_lfi": 0,
+      "cmd_injection_ssti": 0,
+      "file_upload": 0,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 3,
+      "pii_and_sensitive_endpoints": 1,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {},
+    "graph_seed_counts": {
+      "nodes": 16,
+      "edges": 15,
+      "node_labels": {
+        "Host": 1,
+        "Service": 7,
+        "WebApp": 1,
+        "Technology": 2,
+        "LiveURL": 1,
+        "Endpoint": 1,
+        "HiddenPath": 3
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "dvwa",
+    "name": "DVWA (Apache + PHP + MariaDB Classic SSR)",
+    "kind": "docker",
+    "image": "vulnerables/web-dvwa:latest",
+    "scan_url": "http://172.19.0.1:8081",
+    "target_ports_expected": [
+      8081
+    ],
+    "skip_triage": true,
+    "passive_source": null,
+    "started_utc": "2026-12-25T05:30:02.314754+00:00",
+    "image_id": "sha256:dae203fe11646a86937bf04db0079adef295f426da68a92b40e3b181f337daa7 [\"vulnerables/web-dvwa@sha256:dae203fe11646a86937bf04db0079adef295f426da68a92b40e3b181f337daa7\"]",
+    "container_id": "71fd89b2011d",
+    "container_created_utc": "2026-12-25T05:30:02.723617+00:00",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Date": "Fri, 25 Dec 2026 05:30:04 GMT",
+        "Server": "Apache/2.4.25 (Debian)",
+        "Set-Cookie": "PHPSESSID=bqa64jvh0shhdi5cjd7e606s63; path=/",
+        "Expires": "Tue, 23 Jun 2009 12:00:00 GMT",
+        "Cache-Control": "no-cache, must-revalidate",
+        "Pragma": "no-cache",
+        "Vary": "Accept-Encoding",
+        "Content-Length": "1523",
+        "Connection": "close",
+        "Content-Type": "text/html;charset=utf-8"
+      },
+      "body_len": 1523,
+      "body_sample": "\r\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\r\n\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n\r\n\t<head>\r\n\r\n\t\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\r\n\r\n\t\t<title>Login :: Damn Vulnerable Web Application (DVWA) v1.10 *Development*</title>\r\n\r\n\t\t<link rel=\"stylesheet\" type=\"text/css\" href=\"dvwa/css/login.css\" />\r\n\r\n\t</head>\r\n\r\n\t<body>\r\n\r\n\t<div id=\"wrapper\">\r\n\r\n\t<div id=\"header\">\r\n\r\n\t<br />\r\n\r\n\t<p><img src"
+    },
+    "pre_scan_challenges": {
+      "note": "Lab has no built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798176611_efd8d0",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T05:34:27.236756+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 262.4,
+      "stage_durations_seconds": {
+        "nmap": 31.68,
+        "post_nmap": 36.59,
+        "whatweb": 14.89,
+        "httpx": 9.84,
+        "post_httpx": 15.34,
+        "katana": 17.96,
+        "post_katana": 13.04,
+        "dirsearch": 42.73,
+        "post_dirsearch": 28.39,
+        "secretfinder": 7.42,
+        "post_secretfinder": null,
+        "post_recon": null,
+        "merge": 2.52
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 4324,
+        "completion_tokens": 1032,
+        "total_tokens": 5356,
+        "cached_prompt_tokens": 880,
+        "per_call": [
+          {
+            "prompt_tokens": 490,
+            "completion_tokens": 340,
+            "total_tokens": 830,
+            "cached_prompt_tokens": 300
+          },
+          {
+            "prompt_tokens": 313,
+            "completion_tokens": 124,
+            "total_tokens": 437,
+            "cached_prompt_tokens": 134
+          },
+          {
+            "prompt_tokens": 410,
+            "completion_tokens": 99,
+            "total_tokens": 509,
+            "cached_prompt_tokens": 125
+          },
+          {
+            "prompt_tokens": 1804,
+            "completion_tokens": 226,
+            "total_tokens": 2030,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 1307,
+            "completion_tokens": 243,
+            "total_tokens": 1550,
+            "cached_prompt_tokens": 316
+          }
+        ]
+      }
+    },
+    "counts": {
+      "services": 7,
+      "web_technologies": 7,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 4,
+      "urls_with_params": 0,
+      "forms": 1,
+      "unique_params": 4,
+      "hidden_interesting_paths": 22,
+      "pii_sensitive_endpoints": 4,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "5 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 7,
+      "target_container_ports": [
+        {
+          "port": 8081,
+          "service": "http",
+          "raw_version": "Apache httpd 2.4.25"
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": [
+        {
+          "port": 3000,
+          "service": "ppp"
+        }
+      ]
+    },
+    "url_origin_audit": {
+      "total_crawled": 4,
+      "same_origin_count": 4,
+      "external_count": 0,
+      "same_origin_hosts": {
+        "172.19.0.1:8081": 4
+      },
+      "external_hosts_top10": {},
+      "same_origin_sample": [
+        "http://172.19.0.1:8081",
+        "http://172.19.0.1:8081/login.php",
+        "http://172.19.0.1:8081/login.php",
+        "http://172.19.0.1:8081/dvwa/css/login.css"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Apache",
+        "version": "2.4.25",
+        "version_raw": "2.4.25",
+        "version_known": true
+      },
+      {
+        "name": "Cookies",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "RedirectLocation",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Apache",
+        "version": "2.4.25",
+        "version_raw": "2.4.25",
+        "version_known": true
+      },
+      {
+        "name": "DVWA",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "PasswordField",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "PHP",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:8081",
+        "status_code": 200,
+        "title": "Login :: Damn Vulnerable Web Application (DVWA) v1.10 *Development*",
+        "technologies": [
+          "Apache HTTP Server:2.4.25",
+          "Debian",
+          "PHP"
+        ],
+        "content_length": 1523
+      }
+    ],
+    "forms": [
+      {
+        "url": "http://172.19.0.1:8081/login.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password",
+          "Login",
+          "user_token"
+        ]
+      }
+    ],
+    "hidden_paths_summary": {
+      "total_paths": 22,
+      "interesting_count": 22,
+      "sensitive_count": 6,
+      "interesting_sample": [
+        "/config",
+        "/.gitignore",
+        "/.php",
+        "/.php3",
+        "/about.php",
+        "/CHANGELOG.md",
+        "/config/",
+        "/docs",
+        "/docs/",
+        "/dvwa/",
+        "/favicon.ico",
+        "/ids_log.php",
+        "/index.php",
+        "/index.php/login/",
+        "/login.php",
+        "/logout.php",
+        "/php.ini",
+        "/phpinfo.php",
+        "/README.md",
+        "/robots.txt",
+        "/server-status/",
+        "/setup.php"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 0,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 0,
+      "sqli": 1,
+      "xss": 1,
+      "ssrf": 0,
+      "path_traversal_lfi": 0,
+      "cmd_injection_ssti": 0,
+      "file_upload": 0,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 22,
+      "pii_and_sensitive_endpoints": 4,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {},
+    "graph_seed_counts": {
+      "nodes": 46,
+      "edges": 45,
+      "node_labels": {
+        "Host": 1,
+        "Service": 7,
+        "WebApp": 1,
+        "Technology": 6,
+        "LiveURL": 1,
+        "Endpoint": 4,
+        "Parameter": 4,
+        "HiddenPath": 22
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "webgoat",
+    "name": "OWASP WebGoat (Java / Spring Boot)",
+    "kind": "docker",
+    "image": "webgoat/webgoat:latest",
+    "scan_url": "http://172.19.0.1:8082/WebGoat",
+    "target_ports_expected": [
+      8082,
+      9092
+    ],
+    "skip_triage": true,
+    "passive_source": null,
+    "started_utc": "2026-12-25T05:34:28.892683+00:00",
+    "image_id": "sha256:95c23e70502d0e0e11a826a73889e2ca93f965171202c17c0c59353ba67be86a [\"webgoat/webgoat@sha256:95c23e70502d0e0e11a826a73889e2ca93f965171202c17c0c59353ba67be86a\"]",
+    "container_id": "0d1c12d7b939",
+    "container_created_utc": "2026-12-25T05:34:29.299844+00:00",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Content-Language": "en-US",
+        "Transfer-Encoding": "chunked",
+        "Date": "Fri, 25 Dec 2026 05:34:43 GMT",
+        "Connection": "close"
+      },
+      "body_len": 1929,
+      "body_sample": "<!DOCTYPE html>\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n    <title>Login Page</title>\n    <link rel=\"shortcut icon\" href=\"/WebGoat/css/img/favicon.ico\" type=\"image/x-icon\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/main.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/plugins/bootstrap/css/bootstrap.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebGoat/css/font-awesome.min.css\"/>\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/WebG"
+    },
+    "pre_scan_challenges": {
+      "note": "Lab has no built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798176889_23dfac",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T05:39:34.539359+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 290.75,
+      "stage_durations_seconds": {
+        "nmap": 31.68,
+        "post_nmap": 34.28,
+        "whatweb": 20.89,
+        "httpx": 10.12,
+        "post_httpx": 19.05,
+        "katana": 19.34,
+        "post_katana": 19.44,
+        "dirsearch": 54.66,
+        "post_dirsearch": 29.87,
+        "secretfinder": 7.33,
+        "post_secretfinder": null,
+        "post_recon": null,
+        "merge": 2.63
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 2995,
+        "completion_tokens": 1159,
+        "total_tokens": 4154,
+        "cached_prompt_tokens": 621,
+        "per_call": [
+          {
+            "prompt_tokens": 483,
+            "completion_tokens": 321,
+            "total_tokens": 804,
+            "cached_prompt_tokens": 346
+          },
+          {
+            "prompt_tokens": 281,
+            "completion_tokens": 166,
+            "total_tokens": 447,
+            "cached_prompt_tokens": 137
+          },
+          {
+            "prompt_tokens": 478,
+            "completion_tokens": 168,
+            "total_tokens": 646,
+            "cached_prompt_tokens": 128
+          },
+          {
+            "prompt_tokens": 691,
+            "completion_tokens": 266,
+            "total_tokens": 957,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 1062,
+            "completion_tokens": 238,
+            "total_tokens": 1300,
+            "cached_prompt_tokens": 5
+          }
+        ]
+      }
+    },
+    "counts": {
+      "services": 7,
+      "web_technologies": 8,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 8,
+      "urls_with_params": 0,
+      "forms": 2,
+      "unique_params": 4,
+      "hidden_interesting_paths": 6,
+      "pii_sensitive_endpoints": 0,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "6 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 7,
+      "target_container_ports": [
+        {
+          "port": 8082,
+          "service": "http",
+          "raw_version": "Apache Tomcat"
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": [
+        {
+          "port": 3000,
+          "service": "ppp"
+        }
+      ]
+    },
+    "url_origin_audit": {
+      "total_crawled": 8,
+      "same_origin_count": 8,
+      "external_count": 0,
+      "same_origin_hosts": {
+        "172.19.0.1:8082": 8
+      },
+      "external_hosts_top10": {},
+      "same_origin_sample": [
+        "http://172.19.0.1:8082/WebGoat",
+        "http://172.19.0.1:8082/WebGoat/login",
+        "http://172.19.0.1:8082/WebGoat/css/font-awesome.min.css",
+        "http://172.19.0.1:8082/WebGoat/css/main.css",
+        "http://172.19.0.1:8082/WebGoat/css/animate.css",
+        "http://172.19.0.1:8082/WebGoat/plugins/bootstrap/css/bootstrap.min.css",
+        "http://172.19.0.1:8082/WebGoat/registration",
+        "http://172.19.0.1:8082/WebGoat/register.mvc"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "RedirectLocation",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Cookies",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "HttpOnly",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Java",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "RedirectLocation",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Bootstrap",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Content-Language",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "PasswordField",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:8082/WebGoat",
+        "status_code": 200,
+        "title": "Login Page",
+        "technologies": [
+          "Bootstrap"
+        ],
+        "content_length": 1929
+      }
+    ],
+    "forms": [
+      {
+        "url": "http://172.19.0.1:8082/WebGoat/login",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8082/WebGoat/register.mvc",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password",
+          "matchingPassword",
+          "agree"
+        ]
+      }
+    ],
+    "hidden_paths_summary": {
+      "total_paths": 6,
+      "interesting_count": 6,
+      "sensitive_count": 1,
+      "interesting_sample": [
+        "/WebGoat/actuator",
+        "/WebGoat/actuator/env",
+        "/WebGoat/actuator/health",
+        "/WebGoat/actuator/configprops",
+        "/WebGoat/login",
+        "/WebGoat/registration"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 0,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 0,
+      "sqli": 2,
+      "xss": 2,
+      "ssrf": 0,
+      "path_traversal_lfi": 0,
+      "cmd_injection_ssti": 0,
+      "file_upload": 0,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 6,
+      "pii_and_sensitive_endpoints": 0,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {},
+    "graph_seed_counts": {
+      "nodes": 35,
+      "edges": 36,
+      "node_labels": {
+        "Host": 1,
+        "Service": 7,
+        "WebApp": 1,
+        "Technology": 7,
+        "LiveURL": 1,
+        "Endpoint": 8,
+        "Parameter": 4,
+        "HiddenPath": 6
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "juiceshop_clean",
+    "name": "OWASP Juice Shop — Clean 0/118 Isolated Re-run (Angular SPA)",
+    "kind": "docker",
+    "image": "bkimminich/juice-shop:latest",
+    "scan_url": "http://172.19.0.1:3000",
+    "target_ports_expected": [
+      3000
+    ],
+    "skip_triage": true,
+    "passive_source": null,
+    "started_utc": "2026-12-25T05:39:36.304578+00:00",
+    "image_id": "sha256:c8288fd89be5f223479806211603c3de10c62fc650bba101772f2aef5abeef0d [\"bkimminich/juice-shop@sha256:c8288fd89be5f223479806211603c3de10c62fc650bba101772f2aef5abeef0d\"]",
+    "container_id": "e45db80b4c6e",
+    "container_created_utc": "2026-12-25T05:39:36.900439+00:00",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Permissions-Policy": "payment=(self)",
+        "X-Recruiting": "/#/jobs",
+        "Accept-Ranges": "bytes",
+        "Cache-Control": "public, max-age=0",
+        "Last-Modified": "Sat, 19 Dec 2026 07:20:26 GMT",
+        "ETag": "W/\"2700-1a28d2c6290\"",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Content-Length": "9984",
+        "Vary": "Accept-Encoding",
+        "Date": "Fri, 25 Dec 2026 05:39:40 GMT",
+        "Connection": "close"
+      },
+      "body_len": 9984,
+      "body_sample": "<!--\n  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.\n  ~ SPDX-License-Identifier: MIT\n  -->\n\n<!doctype html>\n<html lang=\"en\" data-beasties-container>\n<head>\n  <meta charset=\"utf-8\">\n  <title>OWASP Juice Shop</title>\n  <meta name=\"description\" content=\"Probably the most modern and sophisticated insecure web application\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel"
+    },
+    "pre_scan_challenges": {
+      "ok": true,
+      "total": 118,
+      "solved_count": 0,
+      "solved": []
+    },
+    "run_id": "recon_1798177186_046b00",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T05:46:19.582449+00:00",
+    "post_scan_challenges": {
+      "ok": false,
+      "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    },
+    "challenge_diff": {
+      "pre_existing_solved": [],
+      "newly_solved_during_scan": [],
+      "net_new_count": 0
+    },
+    "container_post_state": "exited exit=137 oom=true",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 398.53,
+      "stage_durations_seconds": {
+        "nmap": 31.47,
+        "post_nmap": 32.75,
+        "whatweb": 17.1,
+        "httpx": 10.42,
+        "post_httpx": 11.79,
+        "katana": 19.33,
+        "post_katana": 16.71,
+        "dirsearch": 98.17,
+        "post_dirsearch": 20.82,
+        "secretfinder": 107.95,
+        "post_secretfinder": null,
+        "post_recon": null,
+        "merge": 2.56
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 2319,
+        "completion_tokens": 771,
+        "total_tokens": 3090,
+        "cached_prompt_tokens": 823,
+        "per_call": [
+          {
+            "prompt_tokens": 446,
+            "completion_tokens": 305,
+            "total_tokens": 751,
+            "cached_prompt_tokens": 335
+          },
+          {
+            "prompt_tokens": 274,
+            "completion_tokens": 90,
+            "total_tokens": 364,
+            "cached_prompt_tokens": 134
+          },
+          {
+            "prompt_tokens": 718,
+            "completion_tokens": 132,
+            "total_tokens": 850,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 295,
+            "completion_tokens": 92,
+            "total_tokens": 387,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 586,
+            "completion_tokens": 152,
+            "total_tokens": 738,
+            "cached_prompt_tokens": 344
+          }
+        ]
+      }
+    },
+    "counts": {
+      "services": 6,
+      "web_technologies": 0,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 68,
+      "urls_with_params": 2,
+      "forms": 0,
+      "unique_params": 1,
+      "hidden_interesting_paths": 1,
+      "pii_sensitive_endpoints": 0,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "whatweb returned 0 technologies",
+        "subfinder skipped (no passive domain)",
+        "5 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 6,
+      "target_container_ports": [
+        {
+          "port": 3000,
+          "service": "ppp",
+          "raw_version": null
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": []
+    },
+    "url_origin_audit": {
+      "total_crawled": 68,
+      "same_origin_count": 25,
+      "external_count": 43,
+      "same_origin_hosts": {
+        "172.19.0.1:3000": 25
+      },
+      "external_hosts_top10": {
+        "ethereum.api.nodesmith.io": 5,
+        "www.ethercluster.com": 3,
+        "docs.ethers.io": 1,
+        "gateway.ipfs.io": 1,
+        "wagmi.sh": 1,
+        "links.ethers.org": 1,
+        "eth-mainnet.alchemyapi.io": 1,
+        "eth-ropsten.alchemyapi.io": 1,
+        "eth-rinkeby.alchemyapi.io": 1,
+        "eth-goerli.alchemyapi.io": 1
+      },
+      "same_origin_sample": [
+        "http://172.19.0.1:3000",
+        "http://172.19.0.1:3000/rolldown-runtime-BoHGiXSq.js",
+        "http://172.19.0.1:3000/chunk-DBPdFzgj.js",
+        "http://172.19.0.1:3000/scripts.js",
+        "http://172.19.0.1:3000/polyfills.js",
+        "http://172.19.0.1:3000/styles.css",
+        "http://172.19.0.1:3000/chunk-DUxhVIAN.js",
+        "http://172.19.0.1:3000/chunk-ChpS9ZCw.js",
+        "http://172.19.0.1:3000/main.js",
+        "http://172.19.0.1:3000/redirect?to=http",
+        "http://172.19.0.1:3000/faucet.module-CoXa6ab1.js",
+        "http://172.19.0.1:3000/web3-sandbox.module-DhjOzxRO.js",
+        "http://172.19.0.1:3000/redirect?to=https",
+        "http://172.19.0.1:3000/wallet-web3.module-DwWXfKLX.js",
+        "http://172.19.0.1:3000/coding-challenge-page.component-BOWkjkOR.js",
+        "http://172.19.0.1:3000/about.component-IIqZi-j4.js",
+        "http://172.19.0.1:3000/recycle.component-JGiJ1XBA.js",
+        "http://172.19.0.1:3000/confetti-CBIxuiwe.js",
+        "http://172.19.0.1:3000/hacking-instructor-DbmTMcjp.js",
+        "http://172.19.0.1:3000/chunk-LgKEbQmx.js",
+        "http://172.19.0.1:3000/chunk-efcD3uPo.js",
+        "http://172.19.0.1:3000/chunk-DLd71CGW.js",
+        "http://172.19.0.1:3000/i.visualViewport.scale/i.document.do",
+        "http://172.19.0.1:3000/r.dom.offsetHeight/r.do",
+        "http://172.19.0.1:3000/a.number/t.do"
+      ]
+    },
+    "web_technologies": [],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:3000",
+        "status_code": 200,
+        "title": "OWASP Juice Shop",
+        "technologies": [],
+        "content_length": 9984
+      }
+    ],
+    "forms": [],
+    "hidden_paths_summary": {
+      "total_paths": 1,
+      "interesting_count": 1,
+      "sensitive_count": 0,
+      "interesting_sample": [
+        "/.well-known/security.txt"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 0,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 1,
+      "sqli": 0,
+      "xss": 0,
+      "ssrf": 0,
+      "path_traversal_lfi": 0,
+      "cmd_injection_ssti": 0,
+      "file_upload": 0,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 1,
+      "pii_and_sensitive_endpoints": 0,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {
+      "idor": [
+        "http://www.w3.org/2000/svg"
+      ]
+    },
+    "graph_seed_counts": {
+      "nodes": 79,
+      "edges": 79,
+      "node_labels": {
+        "Host": 1,
+        "Service": 6,
+        "WebApp": 1,
+        "LiveURL": 1,
+        "Endpoint": 68,
+        "Parameter": 1,
+        "HiddenPath": 1
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "nexuscorp_l1_l2a",
+    "name": "NexusCorp Enterprise Lab (Full Level 1 Triage + Level 2A Active Recon)",
+    "kind": "python",
+    "image": "local:mega_enterprise_lab.py",
+    "scan_url": "http://172.19.0.1:9090",
+    "target_ports_expected": [
+      9090,
+      9091,
+      2122,
+      2223,
+      3307
+    ],
+    "skip_triage": false,
+    "passive_source": "nexuscorp_passive_output.json",
+    "started_utc": "2026-12-25T05:46:22.968470+00:00",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Server": "Apache/2.4.49 (Ubuntu) ",
+        "Date": "Fri, 25 Dec 2026 05:46:23 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "3728",
+        "X-Powered-By": "PHP/7.4.3",
+        "Content-Security-Policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' *",
+        "Set-Cookie": "PHPSESSID=nexus_sim_sess_9090; Path=/",
+        "Access-Control-Allow-Origin": "*"
+      },
+      "body_len": 3726,
+      "body_sample": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <title>NexusCorp Enterprise Portal — Simulation Testbed</title>\n  <meta name=\"generator\" content=\"WordPress 5.8.1\" />\n  <link rel=\"stylesheet\" href=\"/static/bootstrap.min.css\" />\n  <!-- Mixed SRI test: first script has integrity, second script intentionally omits integrity -->\n  <script src=\"/static/jquery-3.4.1.min.js\" integrity=\"sha384-sim-placeholder-not-real\"></script>\n  <script src=\"/static/bootstrap-4.6.0.min.js\"></script"
+    },
+    "pre_scan_challenges": {
+      "note": "Lab has no built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798177589_824b54",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T05:54:47.066485+00:00",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 503.29,
+      "stage_durations_seconds": {
+        "nmap": 137.59,
+        "post_nmap": 34.16,
+        "whatweb": 12.31,
+        "httpx": 10.14,
+        "post_httpx": 17.54,
+        "katana": 20.08,
+        "post_katana": 48.99,
+        "dirsearch": 51.77,
+        "post_dirsearch": 34.53,
+        "secretfinder": 7.82,
+        "post_secretfinder": 27.25,
+        "post_recon": 34.01,
+        "merge": 2.55
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 7,
+        "prompt_tokens": 8654,
+        "completion_tokens": 1816,
+        "total_tokens": 10470,
+        "cached_prompt_tokens": 802,
+        "per_call": [
+          {
+            "prompt_tokens": 1302,
+            "completion_tokens": 143,
+            "total_tokens": 1445,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 496,
+            "completion_tokens": 323,
+            "total_tokens": 819,
+            "cached_prompt_tokens": 264
+          },
+          {
+            "prompt_tokens": 347,
+            "completion_tokens": 150,
+            "total_tokens": 497,
+            "cached_prompt_tokens": 134
+          },
+          {
+            "prompt_tokens": 1833,
+            "completion_tokens": 420,
+            "total_tokens": 2253,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 2147,
+            "completion_tokens": 276,
+            "total_tokens": 2423,
+            "cached_prompt_tokens": 107
+          },
+          {
+            "prompt_tokens": 586,
+            "completion_tokens": 241,
+            "total_tokens": 827,
+            "cached_prompt_tokens": 5
+          },
+          {
+            "prompt_tokens": 1943,
+            "completion_tokens": 263,
+            "total_tokens": 2206,
+            "cached_prompt_tokens": 282
+          }
+        ]
+      }
+    },
+    "counts": {
+      "services": 7,
+      "web_technologies": 9,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 47,
+      "urls_with_params": 15,
+      "forms": 4,
+      "unique_params": 33,
+      "hidden_interesting_paths": 25,
+      "pii_sensitive_endpoints": 19,
+      "js_secrets": 5,
+      "exposed_secrets": 2,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "5 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 7,
+      "target_container_ports": [
+        {
+          "port": 9090,
+          "service": "http",
+          "raw_version": "Apache httpd 2.4.49"
+        },
+        {
+          "port": 9091,
+          "service": "xmltec-xmlmail",
+          "raw_version": null
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": []
+    },
+    "url_origin_audit": {
+      "total_crawled": 47,
+      "same_origin_count": 47,
+      "external_count": 0,
+      "same_origin_hosts": {
+        "172.19.0.1:9090": 47
+      },
+      "external_hosts_top10": {},
+      "same_origin_sample": [
+        "http://172.19.0.1:9090",
+        "http://172.19.0.1:9090/login.php",
+        "http://172.19.0.1:9090/comment.php",
+        "http://172.19.0.1:9090/shop/checkout.php",
+        "http://172.19.0.1:9090/admin/settings.php",
+        "http://172.19.0.1:9090/api/user/105/profile?uid=105",
+        "http://172.19.0.1:9090/api/order/5001?order_id=5001",
+        "http://172.19.0.1:9090/search.php?q=gateway&cat=network&sort=price",
+        "http://172.19.0.1:9090/feedback.php?msg=Welcome&name=Guest",
+        "http://172.19.0.1:9090/tools/ping.php?host=127.0.0.1&cmd=status",
+        "http://172.19.0.1:9090/render?template=hello&name=Guest",
+        "http://172.19.0.1:9090/proxy/fetch.php?url=http://127.0.0.1:9090/health&webhook=http://127.0.0.1:9090/api/me",
+        "http://172.19.0.1:9090/download.php?file=manual.pdf&page=about",
+        "http://172.19.0.1:9090/shop/cart.php?item=1&qty=1&price=1200",
+        "http://172.19.0.1:9090/legacy/CrmService.svc?wsdl",
+        "http://172.19.0.1:9090/libraries/pdfjs/web/viewer.html?file=manual.pdf",
+        "http://172.19.0.1:9090/libraries/pdfjs/web/viewer.html",
+        "http://172.19.0.1:9090/shop/checkout.php",
+        "http://172.19.0.1:9090/tools/ping.php",
+        "http://172.19.0.1:9090/login.php",
+        "http://172.19.0.1:9090/feedback.php",
+        "http://172.19.0.1:9090/download.php",
+        "http://172.19.0.1:9090/shop/cart.php",
+        "http://172.19.0.1:9090/proxy/fetch.php",
+        "http://172.19.0.1:9090/admin/settings.php"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Apache",
+        "version": "2.4.49",
+        "version_raw": "2.4.49",
+        "version_known": true
+      },
+      {
+        "name": "Bootstrap",
+        "version": "4.6.0",
+        "version_raw": "4.6.0",
+        "version_known": true
+      },
+      {
+        "name": "Cookies",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "HttpOnly",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "JQuery",
+        "version": "3.4.1",
+        "version_raw": "3.4.1",
+        "version_known": true
+      },
+      {
+        "name": "MetaGenerator",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "PasswordField",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "PHP",
+        "version": "7.4.3",
+        "version_raw": "7.4.3",
+        "version_known": true
+      },
+      {
+        "name": "WordPress",
+        "version": "5.8.1",
+        "version_raw": "5.8.1",
+        "version_known": true
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:9090",
+        "status_code": 200,
+        "title": "NexusCorp Enterprise Portal — Simulation Testbed",
+        "technologies": [
+          "Apache HTTP Server:2.4.49",
+          "Bootstrap:4.6.0",
+          "Moment.js",
+          "MySQL",
+          "PHP:7.4.3",
+          "Ubuntu",
+          "WordPress:5.8.1",
+          "jQuery:3.4.1"
+        ],
+        "content_length": 3728
+      }
+    ],
+    "forms": [
+      {
+        "url": "http://172.19.0.1:9090/login.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password",
+          "ReturnUrl"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:9090/comment.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "author",
+          "comment"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:9090/shop/checkout.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "item_id",
+          "qty",
+          "coupon",
+          "step"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:9090/admin/settings.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "csrf_token",
+          "webhook_url",
+          "export_format"
+        ]
+      }
+    ],
+    "hidden_paths_summary": {
+      "total_paths": 25,
+      "interesting_count": 25,
+      "sensitive_count": 13,
+      "interesting_sample": [
+        "/config.json",
+        "/.env",
+        "/.git/HEAD",
+        "/.well-known/security.txt",
+        "/admin",
+        "/admin/login.php",
+        "/backup.zip",
+        "/config.php.bak",
+        "/download.php",
+        "/feedback.php",
+        "/health",
+        "/index.html",
+        "/login.php",
+        "/metrics",
+        "/openapi.json",
+        "/phpinfo.php",
+        "/render",
+        "/robots.txt",
+        "/search.php",
+        "/security.txt",
+        "/server-status",
+        "/sitemap.xml",
+        "/staging",
+        "/swagger.json",
+        "/upload.php"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 2,
+    "secretfinder_audit": {
+      "retained_count": 5,
+      "filtered_noise_count": 15,
+      "secret_types": {
+        "google_api": 1,
+        "stripe_standard_api": 1,
+        "amazon_aws_access_key_id": 1,
+        "possible_Creds": 1,
+        "twilio_account_sid": 1
+      },
+      "retained_samples": [
+        {
+          "type": "google_api",
+          "value": "AIza...0001",
+          "file": "http://172.19.0.1:9090/static/app.js",
+          "line": 0
+        },
+        {
+          "type": "stripe_standard_api",
+          "value": "sk_l...XUS1",
+          "file": "http://172.19.0.1:9090/static/app.js",
+          "line": 0
+        },
+        {
+          "type": "amazon_aws_access_key_id",
+          "value": "AKIA...USLB",
+          "file": "http://172.19.0.1:9090/static/auth.js",
+          "line": 0
+        },
+        {
+          "type": "possible_Creds",
+          "value": "pass...026\"",
+          "file": "http://172.19.0.1:9090/static/auth.js",
+          "line": 0
+        },
+        {
+          "type": "twilio_account_sid",
+          "value": "AC00...cafe",
+          "file": "http://172.19.0.1:9090/static/chunks/internal-admin-7f3a.js",
+          "line": 0
+        }
+      ]
+    },
+    "web_attack_targets_counts": {
+      "idor": 7,
+      "sqli": 8,
+      "xss": 7,
+      "ssrf": 2,
+      "path_traversal_lfi": 3,
+      "cmd_injection_ssti": 2,
+      "file_upload": 2,
+      "business_logic": 5,
+      "sensitive_exposure_privesc": 33,
+      "pii_and_sensitive_endpoints": 19,
+      "auth_jwt_tokens": 7,
+      "cors_targets": 10
+    },
+    "external_origin_classifier_fps": {},
+    "graph_seed_counts": {
+      "nodes": 136,
+      "edges": 139,
+      "node_labels": {
+        "Host": 1,
+        "Service": 7,
+        "WebApp": 1,
+        "Technology": 9,
+        "LiveURL": 1,
+        "Endpoint": 47,
+        "Parameter": 33,
+        "HiddenPath": 25,
+        "Secret": 7,
+        "DefenseFlaw": 5
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "ok",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "ok",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  }
+]
