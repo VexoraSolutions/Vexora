@@ -1,0 +1,225 @@
+{
+  "scanId": "lab-passive-0001-megalab",
+  "url": "http://127.0.0.1:8888",
+  "start_time": "2026-12-06T19:55:00.000000",
+  "end_time": "2026-12-06T19:55:04.200000",
+  "duration_seconds": 4.2,
+  "tests_run": 10,
+  "total_findings": 8,
+  "findings": [
+    {
+      "id": "labsec001",
+      "module": "test_01_secrets",
+      "title": "Google API Key Exposed in /static/app.js",
+      "severity": "high",
+      "confidence": "verified-static",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021",
+      "location": "http://127.0.0.1:8888/static/app.js (line 7)",
+      "evidence": "Matched value: AIza...0001",
+      "poc": "curl -s 'http://127.0.0.1:8888/static/app.js' | grep -F 'AIza'",
+      "remediation": "Remove hardcoded API key from client-side JavaScript.",
+      "detection_method": "Regex Pattern Match"
+    },
+    {
+      "id": "labsec002",
+      "module": "test_01_secrets",
+      "title": "AWS Access Key ID Exposed in /static/auth.js",
+      "severity": "critical",
+      "confidence": "verified-static",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021",
+      "location": "http://127.0.0.1:8888/static/auth.js (line 4)",
+      "evidence": "Matched value: AKIAIOSFODNN7MEGALAB",
+      "poc": "curl -s 'http://127.0.0.1:8888/static/auth.js' | grep -F 'AKIA'",
+      "remediation": "Rotate AWS key immediately and move credentials to server-side secrets manager.",
+      "detection_method": "Regex Pattern Match"
+    },
+    {
+      "id": "labcookie001",
+      "module": "test_03_cookies",
+      "title": "Session Cookie PHPSESSID missing HttpOnly and Secure flags",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-1004",
+      "owasp": "A05:2021",
+      "location": "Set-Cookie: PHPSESSID",
+      "evidence": "Set-Cookie: PHPSESSID=megalab_sess_987654; Path=/",
+      "poc": "curl -Is http://127.0.0.1:8888 | grep -i set-cookie",
+      "remediation": "Add HttpOnly, Secure, and SameSite=Lax flags to PHPSESSID.",
+      "detection_method": "Set-Cookie Header Analysis"
+    },
+    {
+      "id": "labcsp001",
+      "module": "test_05_security_headers",
+      "title": "CSP allows 'unsafe-inline' and wildcard sources",
+      "severity": "high",
+      "confidence": "verified-live",
+      "cwe": "CWE-79",
+      "owasp": "A03:2021",
+      "location": "Content-Security-Policy",
+      "evidence": "CSP contains 'unsafe-inline': default-src 'self' 'unsafe-inline' 'unsafe-eval' *",
+      "poc": "curl -Is http://127.0.0.1:8888 | grep -i content-security-policy",
+      "remediation": "Remove 'unsafe-inline' and wildcard *; adopt strict nonces.",
+      "detection_method": "CSP Policy Analysis"
+    },
+    {
+      "id": "labhdr002",
+      "module": "test_05_security_headers",
+      "title": "Server header exposed: Apache/2.4.49 (Ubuntu)",
+      "severity": "low",
+      "confidence": "verified-live",
+      "cwe": "CWE-200",
+      "owasp": "A01:2021",
+      "location": "Server",
+      "evidence": "Server: Apache/2.4.49 (Ubuntu)",
+      "poc": "curl -Is http://127.0.0.1:8888 | grep -i server",
+      "remediation": "Suppress verbose Server banner.",
+      "detection_method": "Header Check"
+    },
+    {
+      "id": "labinfo001",
+      "module": "test_06_info_disclosure",
+      "title": "Exposed .env and .git/HEAD detected passively",
+      "severity": "critical",
+      "confidence": "verified-live",
+      "cwe": "CWE-200",
+      "owasp": "A01:2021",
+      "location": "http://127.0.0.1:8888/.env",
+      "evidence": "HTTP 200 returned for /.env containing DB_PASS and JWT_SECRET.",
+      "poc": "curl -s http://127.0.0.1:8888/.env",
+      "remediation": "Block public access to dotfiles (.env, .git).",
+      "detection_method": "Exposed File Probe"
+    },
+    {
+      "id": "labmail001",
+      "module": "test_07_email_security",
+      "title": "DMARC policy set to p=none (monitoring only)",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-290",
+      "owasp": "A07:2021",
+      "location": "DNS TXT: _dmarc.megalab.local",
+      "evidence": "v=DMARC1; p=none;",
+      "poc": "dig TXT _dmarc.megalab.local +short",
+      "remediation": "Upgrade DMARC policy to p=reject.",
+      "detection_method": "DMARC Policy Analysis"
+    },
+    {
+      "id": "labcors001",
+      "module": "test_08_cors",
+      "title": "Wildcard/Reflected CORS with Access-Control-Allow-Credentials: true",
+      "severity": "critical",
+      "confidence": "verified-live",
+      "cwe": "CWE-942",
+      "owasp": "A05:2021",
+      "location": "http://127.0.0.1:8888",
+      "evidence": "Reflected Origin: https://evil.test with Access-Control-Allow-Credentials: true",
+      "poc": "curl -i -X OPTIONS http://127.0.0.1:8888 -H 'Origin: https://evil.test'",
+      "remediation": "Restrict Access-Control-Allow-Origin to an explicit trusted allowlist.",
+      "detection_method": "CORS Probe"
+    }
+  ],
+  "tests": {
+    "test_01_secrets": {
+      "findings": [
+        {
+          "id": "labsec001",
+          "title": "Google API Key Exposed in /static/app.js",
+          "severity": "high",
+          "location": "http://127.0.0.1:8888/static/app.js (line 7)",
+          "evidence": "Matched value: AIza...0001",
+          "poc": "curl -s 'http://127.0.0.1:8888/static/app.js' | grep -F 'AIza'",
+          "remediation": "Remove hardcoded API key from client-side JavaScript.",
+          "detection_method": "Regex Pattern Match"
+        },
+        {
+          "id": "labsec002",
+          "title": "AWS Access Key ID Exposed in /static/auth.js",
+          "severity": "critical",
+          "location": "http://127.0.0.1:8888/static/auth.js (line 4)",
+          "evidence": "Matched value: AKIAIOSFODNN7MEGALAB",
+          "poc": "curl -s 'http://127.0.0.1:8888/static/auth.js' | grep -F 'AKIA'",
+          "remediation": "Rotate AWS key immediately.",
+          "detection_method": "Regex Pattern Match"
+        }
+      ],
+      "status": "complete"
+    },
+    "test_03_cookies": {
+      "findings": [
+        {
+          "title": "Session Cookie PHPSESSID missing HttpOnly and Secure flags",
+          "severity": "medium",
+          "location": "Set-Cookie: PHPSESSID"
+        }
+      ],
+      "status": "complete"
+    },
+    "test_04_ssl_tls": {
+      "findings": [],
+      "details": {
+        "certificate": {
+          "san_dns": [
+            "megalab.local",
+            "admin.megalab.local",
+            "api.megalab.local",
+            "dev.megalab.local",
+            "dead.megalab.local"
+          ]
+        }
+      },
+      "status": "complete"
+    },
+    "test_05_security_headers": {
+      "findings": [
+        {
+          "title": "CSP allows 'unsafe-inline' and wildcard sources",
+          "severity": "high",
+          "location": "Content-Security-Policy",
+          "evidence": "CSP contains 'unsafe-inline': default-src 'self' 'unsafe-inline' 'unsafe-eval' *"
+        },
+        {
+          "title": "Server header exposed: Apache/2.4.49 (Ubuntu)",
+          "severity": "low",
+          "location": "Server",
+          "evidence": "Server: Apache/2.4.49 (Ubuntu)"
+        }
+      ],
+      "status": "complete"
+    },
+    "test_07_email_security": {
+      "findings": [
+        {
+          "title": "DMARC policy set to p=none (monitoring only)",
+          "severity": "medium",
+          "evidence": "v=DMARC1; p=none;"
+        }
+      ],
+      "status": "complete"
+    },
+    "test_08_cors": {
+      "findings": [
+        {
+          "title": "Wildcard/Reflected CORS with Access-Control-Allow-Credentials: true",
+          "severity": "critical",
+          "location": "http://127.0.0.1:8888"
+        }
+      ],
+      "status": "complete"
+    },
+    "test_09_sri": {
+      "findings": [],
+      "status": "complete"
+    }
+  },
+  "summary": {
+    "critical": 3,
+    "high": 2,
+    "medium": 2,
+    "low": 1,
+    "info": 0
+  },
+  "score": 18,
+  "grade": "F"
+}
