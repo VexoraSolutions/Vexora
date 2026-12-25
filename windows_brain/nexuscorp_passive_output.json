@@ -1,0 +1,893 @@
+{
+  "scanId": "b08f72f7-5db8-4d7a-9c69-5ca5158086b4",
+  "url": "http://127.0.0.1:9090",
+  "start_time": "2026-12-20T20:29:15.649831",
+  "end_time": "2026-12-20T20:29:15.687953",
+  "duration_seconds": 0.04,
+  "tests_run": 5,
+  "total_findings": 27,
+  "findings": [
+    {
+      "id": "9a75ad0f9d16",
+      "module": "test_01_secrets",
+      "title": "Stripe Live Secret Key Exposed in app.js",
+      "severity": "high",
+      "confidence": "verified-static",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021",
+      "location": "http://127.0.0.1:9090/static/app.js (line 8)",
+      "evidence": "Matched value: sk_l...XUS1\nContext:\n6: mapsClientKey: \"AIza...0001\",\n7: // Easy pattern: stripe_standard_api regex (sk_live_ + 24 chars)\n8: billingTestKey: \"sk_l...XUS1\",\n9: // Hint for deeper JS crawl (Hard tier chain)\n10: stagingChunk: \"/static/chunks/internal-admin-7f3a.js\",",
+      "poc": "curl -s 'http://127.0.0.1:9090/static/app.js' | grep -F 'sk_l'",
+      "remediation": "Rotate the Stripe secret key immediately. Use environment variables.",
+      "detection_method": "Regex Pattern Match",
+      "tier": ""
+    },
+    {
+      "id": "8be6fc306fdc",
+      "module": "test_01_secrets",
+      "title": "AWS Access Key ID Exposed in auth.js",
+      "severity": "high",
+      "confidence": "verified-static",
+      "cwe": "CWE-798",
+      "owasp": "A07:2021",
+      "location": "http://127.0.0.1:9090/static/auth.js (line 4)",
+      "evidence": "Matched value: AKIA...USLB\nContext:\n2: const AUTH_CFG = {\n3: // Medium pattern: AWS Access Key ID regex (AKIA + 16 chars)\n4: awsAccessKeyId: \"AKIA...USLB\",\n5: // Medium pattern: Dummy HS256 JWT\n6: sampleBearer: \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYm9iIiwicm9sZSI6InVzZXIifQ.nexus_sim_dummy_sig\",",
+      "poc": "curl -s 'http://127.0.0.1:9090/static/auth.js' | grep -F 'AKIA'",
+      "remediation": "Deactivate the exposed key immediately.",
+      "detection_method": "Regex Pattern Match",
+      "tier": ""
+    },
+    {
+      "id": "9d4cbc6d40eb",
+      "module": "test_02_frontend_libs",
+      "title": "Vulnerable Jquery Component: CVE-2020-11022",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-79",
+      "owasp": "A06:2021-Vulnerable and Outdated Components",
+      "location": "http://127.0.0.1:9090/static/jquery-3.4.1.min.js",
+      "evidence": "Detected jquery@3.4.1 in script_content. CVE: CVE-2020-11022 matched via version-banner fallback signature (minified CDN build). Summary: Potential XSS vulnerability in jQuery.",
+      "poc": "curl -s 'http://127.0.0.1:9090/static/jquery-3.4.1.min.js' | grep -ioE 'jquery'",
+      "remediation": "Upgrade jquery to version 3.5.0 or later.",
+      "detection_method": "SCA + Local Cache + Signature Verification",
+      "tier": ""
+    },
+    {
+      "id": "e902fd19b566",
+      "module": "test_02_frontend_libs",
+      "title": "Vulnerable Jquery Component: CVE-2020-11023",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-79",
+      "owasp": "A06:2021-Vulnerable and Outdated Components",
+      "location": "http://127.0.0.1:9090/static/jquery-3.4.1.min.js",
+      "evidence": "Detected jquery@3.4.1 in script_content. CVE: CVE-2020-11023 matched via version-banner fallback signature (minified CDN build). Summary: Potential XSS vulnerability in jQuery.",
+      "poc": "curl -s 'http://127.0.0.1:9090/static/jquery-3.4.1.min.js' | grep -ioE 'jquery'",
+      "remediation": "Upgrade jquery to version 3.5.0 or later.",
+      "detection_method": "SCA + Local Cache + Signature Verification",
+      "tier": ""
+    },
+    {
+      "id": "7c48f25f4e95",
+      "module": "test_02_frontend_libs",
+      "title": "Vulnerable Bootstrap Component: CVE-2024-6485",
+      "severity": "medium",
+      "confidence": "verified-static",
+      "cwe": "CWE-79",
+      "owasp": "A06:2021-Vulnerable and Outdated Components",
+      "location": "http://127.0.0.1:9090/static/bootstrap-4.6.0.min.js",
+      "evidence": "Detected bootstrap@4.6.0 in script_content. CVE: CVE-2024-6485 matched via version-banner fallback signature (minified CDN build). Summary: Bootstrap Cross-Site Scripting (XSS) vulnerability for data-* attributes.",
+      "poc": "curl -s 'http://127.0.0.1:9090/static/bootstrap-4.6.0.min.js' | grep -ioE 'bootstrap'",
+      "remediation": "Upgrade bootstrap to version see advisory or later.",
+      "detection_method": "SCA + Local Cache + Signature Verification",
+      "tier": ""
+    },
+    {
+      "id": "16fcb69c86f8",
+      "module": "test_03_cookies",
+      "title": "Cookie 'PHPSESSID' missing HttpOnly attribute",
+      "severity": "high",
+      "confidence": "verified-live",
+      "cwe": "CWE-1004",
+      "owasp": "A05:2021-Security Misconfiguration",
+      "location": "Set-Cookie: PHPSESSID",
+      "evidence": "Cookie 'PHPSESSID' (classified as sensitive) does not set HttpOnly, making it readable by JavaScript. Raw: PHPSESSID=nexus_sim_sess_9090; Path=/",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'set-cookie' | grep -i 'PHPSESSID'",
+      "remediation": "Add the HttpOnly attribute to prevent client-side script access to this cookie.",
+      "detection_method": "Set-Cookie Header Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "bc5362a22885",
+      "module": "test_03_cookies",
+      "title": "Cookie 'PHPSESSID' missing SameSite attribute",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-1275",
+      "owasp": "A01:2021-Broken Access Control",
+      "location": "Set-Cookie: PHPSESSID",
+      "evidence": "Cookie 'PHPSESSID' (classified as sensitive) does not set SameSite. Raw: PHPSESSID=nexus_sim_sess_9090; Path=/",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'set-cookie' | grep -i 'PHPSESSID'",
+      "remediation": "Set SameSite=Lax or SameSite=Strict to reduce CSRF exposure, unless cross-site delivery is explicitly required.",
+      "detection_method": "Set-Cookie Header Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "2d7bedbf6bc2",
+      "module": "test_03_cookies",
+      "title": "Cookie 'NEXUS_AUTH' missing SameSite attribute",
+      "severity": "low",
+      "confidence": "verified-live",
+      "cwe": "CWE-1275",
+      "owasp": "A01:2021-Broken Access Control",
+      "location": "Set-Cookie: NEXUS_AUTH",
+      "evidence": "Cookie 'NEXUS_AUTH' (classified as generic) does not set SameSite. Raw: NEXUS_AUTH=sim_jwt_cookie; Path=/; HttpOnly",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'set-cookie' | grep -i 'NEXUS_AUTH'",
+      "remediation": "Set SameSite=Lax or SameSite=Strict to reduce CSRF exposure, unless cross-site delivery is explicitly required.",
+      "detection_method": "Set-Cookie Header Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "001c59e3c51a",
+      "module": "test_05_security_headers",
+      "title": "HSTS header missing",
+      "severity": "critical",
+      "confidence": "verified-live",
+      "cwe": "CWE-319",
+      "owasp": "A05:2021",
+      "location": "Strict-Transport-Security",
+      "evidence": "The 'Strict-Transport-Security' header was not found. [severity escalated from 'high' to 'critical': sensitive-page context (login form or ecommerce/login page detected) affecting CSP/HSTS]",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'strict-transport-security'",
+      "remediation": "Add Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "8dbf12cd184a",
+      "module": "test_05_security_headers",
+      "title": "CSP allows 'unsafe-inline'",
+      "severity": "critical",
+      "confidence": "verified-live",
+      "cwe": "CWE-79",
+      "owasp": "A03:2021",
+      "location": "Content-Security-Policy",
+      "evidence": "CSP contains 'unsafe-inline': default-src 'self' 'unsafe-inline' 'unsafe-eval' * [severity escalated from 'high' to 'critical': sensitive-page context (login form or ecommerce/login page detected) affecting CSP/HSTS]",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'content-security-policy'",
+      "remediation": "Remove 'unsafe-inline' and use nonce- or hash-based script/style sources instead.",
+      "detection_method": "CSP Policy Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "94ba62c78708",
+      "module": "test_05_security_headers",
+      "title": "CSP allows 'unsafe-eval'",
+      "severity": "critical",
+      "confidence": "verified-live",
+      "cwe": "CWE-79",
+      "owasp": "A03:2021",
+      "location": "Content-Security-Policy",
+      "evidence": "CSP contains 'unsafe-eval': default-src 'self' 'unsafe-inline' 'unsafe-eval' * [severity escalated from 'high' to 'critical': sensitive-page context (login form or ecommerce/login page detected) affecting CSP/HSTS]",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'content-security-policy'",
+      "remediation": "Remove 'unsafe-eval'.",
+      "detection_method": "CSP Policy Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "021e8cf0343f",
+      "module": "test_05_security_headers",
+      "title": "CSP missing frame-ancestors directive",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-1021",
+      "owasp": "A01:2021",
+      "location": "Content-Security-Policy",
+      "evidence": "No frame-ancestors directive found in CSP.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'content-security-policy'",
+      "remediation": "Add frame-ancestors 'none' or 'self'.",
+      "detection_method": "CSP Policy Analysis",
+      "tier": "baseline"
+    },
+    {
+      "id": "7f5cf38947c4",
+      "module": "test_05_security_headers",
+      "title": "Missing clickjacking protection",
+      "severity": "high",
+      "confidence": "verified-live",
+      "cwe": "CWE-1021",
+      "owasp": "A01:2021",
+      "location": "X-Frame-Options",
+      "evidence": "Neither X-Frame-Options nor CSP frame-ancestors set.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-frame-options\\|content-security-policy'",
+      "remediation": "Add X-Frame-Options: DENY or CSP frame-ancestors 'none'.",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "7f4f8792e522",
+      "module": "test_05_security_headers",
+      "title": "Cache-Control header missing on cookie-bearing response",
+      "severity": "high",
+      "confidence": "verified-live",
+      "cwe": "CWE-525",
+      "owasp": "A05:2021",
+      "location": "Cache-Control",
+      "evidence": "Set-Cookie is present but Cache-Control is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'cache-control'",
+      "remediation": "Add Cache-Control: no-store, no-cache, must-revalidate",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "ef1568c5b600",
+      "module": "test_05_security_headers",
+      "title": "Missing X-Content-Type-Options",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "X-Content-Type-Options",
+      "evidence": "Header 'X-Content-Type-Options' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-content-type-options'",
+      "remediation": "Add X-Content-Type-Options: nosniff",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "005bb531e44e",
+      "module": "test_05_security_headers",
+      "title": "Missing Referrer-Policy",
+      "severity": "medium",
+      "confidence": "verified-live",
+      "cwe": "CWE-200",
+      "owasp": "A01:2021",
+      "location": "Referrer-Policy",
+      "evidence": "Header 'Referrer-Policy' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'referrer-policy'",
+      "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "f4894d3ca29e",
+      "module": "test_05_security_headers",
+      "title": "Missing Cross-Origin-Opener-Policy",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Cross-Origin-Opener-Policy",
+      "evidence": "Header 'Cross-Origin-Opener-Policy' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Cross-Origin-Opener-Policy'",
+      "remediation": "Implement Cross-Origin-Opener-Policy to isolate browsing context.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "4583b96b5aae",
+      "module": "test_05_security_headers",
+      "title": "Missing Cross-Origin-Embedder-Policy",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Cross-Origin-Embedder-Policy",
+      "evidence": "Header 'Cross-Origin-Embedder-Policy' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Cross-Origin-Embedder-Policy'",
+      "remediation": "Implement Cross-Origin-Embedder-Policy to control cross-origin embedding.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "b7e5bf195a4f",
+      "module": "test_05_security_headers",
+      "title": "Missing Cross-Origin-Resource-Policy",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Cross-Origin-Resource-Policy",
+      "evidence": "Header 'Cross-Origin-Resource-Policy' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Cross-Origin-Resource-Policy'",
+      "remediation": "Implement Cross-Origin-Resource-Policy to prevent cross-site resource loading.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "05e2c446387a",
+      "module": "test_05_security_headers",
+      "title": "Missing Document-Policy",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Document-Policy",
+      "evidence": "Header 'Document-Policy' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Document-Policy'",
+      "remediation": "Implement Document-Policy to restrict web platform features.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "a7b951d63362",
+      "module": "test_05_security_headers",
+      "title": "Missing Origin-Agent-Cluster",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Origin-Agent-Cluster",
+      "evidence": "Header 'Origin-Agent-Cluster' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Origin-Agent-Cluster'",
+      "remediation": "Implement Origin-Agent-Cluster to enable origin isolation.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "fbbc3f004c59",
+      "module": "test_05_security_headers",
+      "title": "Missing Permissions-Policy",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Permissions-Policy",
+      "evidence": "Header 'Permissions-Policy' is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Permissions-Policy'",
+      "remediation": "Implement Permissions-Policy to restrict browser features.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "a8df1ba62721",
+      "module": "test_05_security_headers",
+      "title": "Missing X-Permitted-Cross-Domain-Policies",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "X-Permitted-Cross-Domain-Policies",
+      "evidence": "Header is missing.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-permitted-cross-domain-policies'",
+      "remediation": "Set to 'none' or 'master-only'.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "1cc9dc3c3c99",
+      "module": "test_05_security_headers",
+      "title": "Missing Reporting API configuration",
+      "severity": "low",
+      "confidence": "informational",
+      "cwe": "CWE-693",
+      "owasp": "A05:2021",
+      "location": "Report-To",
+      "evidence": "No Reporting API headers found.",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'report-to\\|reporting-endpoints'",
+      "remediation": "Implement the Reporting API.",
+      "detection_method": "Header Check",
+      "tier": "hardening"
+    },
+    {
+      "id": "137635df98b5",
+      "module": "test_05_security_headers",
+      "title": "Server header exposed: Apache/2.4.49 (Ubuntu)",
+      "severity": "low",
+      "confidence": "verified-live",
+      "cwe": "CWE-200",
+      "owasp": "A01:2021",
+      "location": "Server",
+      "evidence": "Server: Apache/2.4.49 (Ubuntu)",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'server'",
+      "remediation": "Remove Server header.",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "1a046d2048ac",
+      "module": "test_05_security_headers",
+      "title": "X-Powered-By exposed: PHP/7.4.3",
+      "severity": "low",
+      "confidence": "verified-live",
+      "cwe": "CWE-200",
+      "owasp": "A01:2021",
+      "location": "X-Powered-By",
+      "evidence": "X-Powered-By: PHP/7.4.3",
+      "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-powered-by'",
+      "remediation": "Remove X-Powered-By header.",
+      "detection_method": "Header Check",
+      "tier": "baseline"
+    },
+    {
+      "id": "fbdebc8beeb2",
+      "module": "test_08_cors",
+      "title": "CORS wildcard origin allowed (no credentials)",
+      "severity": "low",
+      "confidence": "verified-live",
+      "cwe": "CWE-942",
+      "owasp": "A05:2021-Security Misconfiguration",
+      "location": "http://127.0.0.1:9090",
+      "evidence": "Access-Control-Allow-Origin: * allows any origin to read this endpoint's response. Credentials are not allowed, so this may be an intentional choice for a genuinely public API rather than a vulnerability -- confirm this endpoint is meant to be publicly cross-origin-readable.",
+      "poc": "curl -i -X OPTIONS http://127.0.0.1:9090 -H 'Origin: https://bravo6-cors-probe.invalid' -H 'Access-Control-Request-Method: GET'",
+      "remediation": "If this endpoint is not intended to be public, replace '*' with a specific allowlist of trusted origins.",
+      "detection_method": "CORS Probe",
+      "tier": "baseline"
+    }
+  ],
+  "tests": {
+    "test_01_secrets": {
+      "findings": [
+        {
+          "title": "Stripe Live Secret Key Exposed in app.js",
+          "severity": "high",
+          "confidence": "verified-static",
+          "cwe": "CWE-798",
+          "owasp": "A07:2021",
+          "location": "http://127.0.0.1:9090/static/app.js (line 8)",
+          "evidence": "Matched value: sk_l...XUS1\nContext:\n6: mapsClientKey: \"AIza...0001\",\n7: // Easy pattern: stripe_standard_api regex (sk_live_ + 24 chars)\n8: billingTestKey: \"sk_l...XUS1\",\n9: // Hint for deeper JS crawl (Hard tier chain)\n10: stagingChunk: \"/static/chunks/internal-admin-7f3a.js\",",
+          "poc": "curl -s 'http://127.0.0.1:9090/static/app.js' | grep -F 'sk_l'",
+          "remediation": "Rotate the Stripe secret key immediately. Use environment variables.",
+          "detection_method": "Regex Pattern Match"
+        },
+        {
+          "title": "AWS Access Key ID Exposed in auth.js",
+          "severity": "high",
+          "confidence": "verified-static",
+          "cwe": "CWE-798",
+          "owasp": "A07:2021",
+          "location": "http://127.0.0.1:9090/static/auth.js (line 4)",
+          "evidence": "Matched value: AKIA...USLB\nContext:\n2: const AUTH_CFG = {\n3: // Medium pattern: AWS Access Key ID regex (AKIA + 16 chars)\n4: awsAccessKeyId: \"AKIA...USLB\",\n5: // Medium pattern: Dummy HS256 JWT\n6: sampleBearer: \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYm9iIiwicm9sZSI6InVzZXIifQ.nexus_sim_dummy_sig\",",
+          "poc": "curl -s 'http://127.0.0.1:9090/static/auth.js' | grep -F 'AKIA'",
+          "remediation": "Deactivate the exposed key immediately.",
+          "detection_method": "Regex Pattern Match"
+        }
+      ],
+      "details": {
+        "requests_made": 1,
+        "inline_scripts_scanned": 0,
+        "external_scripts_scanned": 7,
+        "referenced_configs_scanned": 1
+      },
+      "status": "complete",
+      "duration_seconds": 0.01
+    },
+    "test_02_frontend_libs": {
+      "findings": [
+        {
+          "title": "Vulnerable Jquery Component: CVE-2020-11022",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-79",
+          "owasp": "A06:2021-Vulnerable and Outdated Components",
+          "location": "http://127.0.0.1:9090/static/jquery-3.4.1.min.js",
+          "evidence": "Detected jquery@3.4.1 in script_content. CVE: CVE-2020-11022 matched via version-banner fallback signature (minified CDN build). Summary: Potential XSS vulnerability in jQuery.",
+          "poc": "curl -s 'http://127.0.0.1:9090/static/jquery-3.4.1.min.js' | grep -ioE 'jquery'",
+          "remediation": "Upgrade jquery to version 3.5.0 or later.",
+          "detection_method": "SCA + Local Cache + Signature Verification"
+        },
+        {
+          "title": "Vulnerable Jquery Component: CVE-2020-11023",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-79",
+          "owasp": "A06:2021-Vulnerable and Outdated Components",
+          "location": "http://127.0.0.1:9090/static/jquery-3.4.1.min.js",
+          "evidence": "Detected jquery@3.4.1 in script_content. CVE: CVE-2020-11023 matched via version-banner fallback signature (minified CDN build). Summary: Potential XSS vulnerability in jQuery.",
+          "poc": "curl -s 'http://127.0.0.1:9090/static/jquery-3.4.1.min.js' | grep -ioE 'jquery'",
+          "remediation": "Upgrade jquery to version 3.5.0 or later.",
+          "detection_method": "SCA + Local Cache + Signature Verification"
+        },
+        {
+          "title": "Vulnerable Bootstrap Component: CVE-2024-6485",
+          "severity": "medium",
+          "confidence": "verified-static",
+          "cwe": "CWE-79",
+          "owasp": "A06:2021-Vulnerable and Outdated Components",
+          "location": "http://127.0.0.1:9090/static/bootstrap-4.6.0.min.js",
+          "evidence": "Detected bootstrap@4.6.0 in script_content. CVE: CVE-2024-6485 matched via version-banner fallback signature (minified CDN build). Summary: Bootstrap Cross-Site Scripting (XSS) vulnerability for data-* attributes.",
+          "poc": "curl -s 'http://127.0.0.1:9090/static/bootstrap-4.6.0.min.js' | grep -ioE 'bootstrap'",
+          "remediation": "Upgrade bootstrap to version see advisory or later.",
+          "detection_method": "SCA + Local Cache + Signature Verification"
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "libraries_detected": 2,
+        "cve_cache_loaded": true
+      },
+      "status": "complete",
+      "duration_seconds": 0.01
+    },
+    "test_03_cookies": {
+      "findings": [
+        {
+          "title": "Cookie 'PHPSESSID' missing HttpOnly attribute",
+          "severity": "high",
+          "confidence": "verified-live",
+          "cwe": "CWE-1004",
+          "owasp": "A05:2021-Security Misconfiguration",
+          "location": "Set-Cookie: PHPSESSID",
+          "evidence": "Cookie 'PHPSESSID' (classified as sensitive) does not set HttpOnly, making it readable by JavaScript. Raw: PHPSESSID=nexus_sim_sess_9090; Path=/",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'set-cookie' | grep -i 'PHPSESSID'",
+          "remediation": "Add the HttpOnly attribute to prevent client-side script access to this cookie.",
+          "detection_method": "Set-Cookie Header Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Cookie 'PHPSESSID' missing SameSite attribute",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-1275",
+          "owasp": "A01:2021-Broken Access Control",
+          "location": "Set-Cookie: PHPSESSID",
+          "evidence": "Cookie 'PHPSESSID' (classified as sensitive) does not set SameSite. Raw: PHPSESSID=nexus_sim_sess_9090; Path=/",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'set-cookie' | grep -i 'PHPSESSID'",
+          "remediation": "Set SameSite=Lax or SameSite=Strict to reduce CSRF exposure, unless cross-site delivery is explicitly required.",
+          "detection_method": "Set-Cookie Header Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Cookie 'NEXUS_AUTH' missing SameSite attribute",
+          "severity": "low",
+          "confidence": "verified-live",
+          "cwe": "CWE-1275",
+          "owasp": "A01:2021-Broken Access Control",
+          "location": "Set-Cookie: NEXUS_AUTH",
+          "evidence": "Cookie 'NEXUS_AUTH' (classified as generic) does not set SameSite. Raw: NEXUS_AUTH=sim_jwt_cookie; Path=/; HttpOnly",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'set-cookie' | grep -i 'NEXUS_AUTH'",
+          "remediation": "Set SameSite=Lax or SameSite=Strict to reduce CSRF exposure, unless cross-site delivery is explicitly required.",
+          "detection_method": "Set-Cookie Header Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "cookies_analyzed": 3,
+        "cookie_names": [
+          "PHPSESSID",
+          "NEXUS_THEME",
+          "NEXUS_AUTH"
+        ]
+      },
+      "status": "complete",
+      "duration_seconds": 0.0
+    },
+    "test_05_security_headers": {
+      "findings": [
+        {
+          "title": "HSTS header missing",
+          "severity": "critical",
+          "confidence": "verified-live",
+          "cwe": "CWE-319",
+          "owasp": "A05:2021",
+          "location": "Strict-Transport-Security",
+          "evidence": "The 'Strict-Transport-Security' header was not found. [severity escalated from 'high' to 'critical': sensitive-page context (login form or ecommerce/login page detected) affecting CSP/HSTS]",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'strict-transport-security'",
+          "remediation": "Add Strict-Transport-Security: max-age=63072000; includeSubDomains; preload",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "CSP allows 'unsafe-inline'",
+          "severity": "critical",
+          "confidence": "verified-live",
+          "cwe": "CWE-79",
+          "owasp": "A03:2021",
+          "location": "Content-Security-Policy",
+          "evidence": "CSP contains 'unsafe-inline': default-src 'self' 'unsafe-inline' 'unsafe-eval' * [severity escalated from 'high' to 'critical': sensitive-page context (login form or ecommerce/login page detected) affecting CSP/HSTS]",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'content-security-policy'",
+      "remediation": "Remove 'unsafe-inline' and use nonce- or hash-based script/style sources instead.",
+          "detection_method": "CSP Policy Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "CSP allows 'unsafe-eval'",
+          "severity": "critical",
+          "confidence": "verified-live",
+          "cwe": "CWE-79",
+          "owasp": "A03:2021",
+          "location": "Content-Security-Policy",
+          "evidence": "CSP contains 'unsafe-eval': default-src 'self' 'unsafe-inline' 'unsafe-eval' * [severity escalated from 'high' to 'critical': sensitive-page context (login form or ecommerce/login page detected) affecting CSP/HSTS]",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'content-security-policy'",
+          "remediation": "Remove 'unsafe-eval'.",
+          "detection_method": "CSP Policy Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "CSP missing frame-ancestors directive",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-1021",
+          "owasp": "A01:2021",
+          "location": "Content-Security-Policy",
+          "evidence": "No frame-ancestors directive found in CSP.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'content-security-policy'",
+          "remediation": "Add frame-ancestors 'none' or 'self'.",
+          "detection_method": "CSP Policy Analysis",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Missing clickjacking protection",
+          "severity": "high",
+          "confidence": "verified-live",
+          "cwe": "CWE-1021",
+          "owasp": "A01:2021",
+          "location": "X-Frame-Options",
+          "evidence": "Neither X-Frame-Options nor CSP frame-ancestors set.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-frame-options\\|content-security-policy'",
+          "remediation": "Add X-Frame-Options: DENY or CSP frame-ancestors 'none'.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Cache-Control header missing on cookie-bearing response",
+          "severity": "high",
+          "confidence": "verified-live",
+          "cwe": "CWE-525",
+          "owasp": "A05:2021",
+          "location": "Cache-Control",
+          "evidence": "Set-Cookie is present but Cache-Control is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'cache-control'",
+          "remediation": "Add Cache-Control: no-store, no-cache, must-revalidate",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Missing X-Content-Type-Options",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "X-Content-Type-Options",
+          "evidence": "Header 'X-Content-Type-Options' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-content-type-options'",
+          "remediation": "Add X-Content-Type-Options: nosniff",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Missing Referrer-Policy",
+          "severity": "medium",
+          "confidence": "verified-live",
+          "cwe": "CWE-200",
+          "owasp": "A01:2021",
+          "location": "Referrer-Policy",
+          "evidence": "Header 'Referrer-Policy' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'referrer-policy'",
+          "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "Missing Cross-Origin-Opener-Policy",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Cross-Origin-Opener-Policy",
+          "evidence": "Header 'Cross-Origin-Opener-Policy' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Cross-Origin-Opener-Policy'",
+          "remediation": "Implement Cross-Origin-Opener-Policy to isolate browsing context.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Cross-Origin-Embedder-Policy",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Cross-Origin-Embedder-Policy",
+          "evidence": "Header 'Cross-Origin-Embedder-Policy' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Cross-Origin-Embedder-Policy'",
+          "remediation": "Implement Cross-Origin-Embedder-Policy to control cross-origin embedding.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Cross-Origin-Resource-Policy",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Cross-Origin-Resource-Policy",
+          "evidence": "Header 'Cross-Origin-Resource-Policy' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Cross-Origin-Resource-Policy'",
+          "remediation": "Implement Cross-Origin-Resource-Policy to prevent cross-site resource loading.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Document-Policy",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Document-Policy",
+          "evidence": "Header 'Document-Policy' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Document-Policy'",
+          "remediation": "Implement Document-Policy to restrict web platform features.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Origin-Agent-Cluster",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Origin-Agent-Cluster",
+          "evidence": "Header 'Origin-Agent-Cluster' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Origin-Agent-Cluster'",
+          "remediation": "Implement Origin-Agent-Cluster to enable origin isolation.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Permissions-Policy",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Permissions-Policy",
+          "evidence": "Header 'Permissions-Policy' is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'Permissions-Policy'",
+          "remediation": "Implement Permissions-Policy to restrict browser features.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing X-Permitted-Cross-Domain-Policies",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "X-Permitted-Cross-Domain-Policies",
+          "evidence": "Header is missing.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-permitted-cross-domain-policies'",
+          "remediation": "Set to 'none' or 'master-only'.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Missing Reporting API configuration",
+          "severity": "low",
+          "confidence": "informational",
+          "cwe": "CWE-693",
+          "owasp": "A05:2021",
+          "location": "Report-To",
+          "evidence": "No Reporting API headers found.",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'report-to\\|reporting-endpoints'",
+          "remediation": "Implement the Reporting API.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "hardening"
+          }
+        },
+        {
+          "title": "Server header exposed: Apache/2.4.49 (Ubuntu)",
+          "severity": "low",
+          "confidence": "verified-live",
+          "cwe": "CWE-200",
+          "owasp": "A01:2021",
+          "location": "Server",
+          "evidence": "Server: Apache/2.4.49 (Ubuntu)",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'server'",
+          "remediation": "Remove Server header.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        },
+        {
+          "title": "X-Powered-By exposed: PHP/7.4.3",
+          "severity": "low",
+          "confidence": "verified-live",
+          "cwe": "CWE-200",
+          "owasp": "A01:2021",
+          "location": "X-Powered-By",
+          "evidence": "X-Powered-By: PHP/7.4.3",
+          "poc": "curl -Is http://127.0.0.1:9090 | grep -i 'x-powered-by'",
+          "remediation": "Remove X-Powered-By header.",
+          "detection_method": "Header Check",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 0,
+        "site_categories": [],
+        "is_sensitive_context": true,
+        "is_api": false,
+        "is_cdn": false
+      },
+      "status": "complete",
+      "duration_seconds": 0.0
+    },
+    "test_08_cors": {
+      "findings": [
+        {
+          "title": "CORS wildcard origin allowed (no credentials)",
+          "severity": "low",
+          "confidence": "verified-live",
+          "cwe": "CWE-942",
+          "owasp": "A05:2021-Security Misconfiguration",
+          "location": "http://127.0.0.1:9090",
+          "evidence": "Access-Control-Allow-Origin: * allows any origin to read this endpoint's response. Credentials are not allowed, so this may be an intentional choice for a genuinely public API rather than a vulnerability -- confirm this endpoint is meant to be publicly cross-origin-readable.",
+          "poc": "curl -i -X OPTIONS http://127.0.0.1:9090 -H 'Origin: https://bravo6-cors-probe.invalid' -H 'Access-Control-Request-Method: GET'",
+          "remediation": "If this endpoint is not intended to be public, replace '*' with a specific allowlist of trusted origins.",
+          "detection_method": "CORS Probe",
+          "raw_data": {
+            "tier": "baseline"
+          }
+        }
+      ],
+      "details": {
+        "requests_made": 1
+      },
+      "status": "complete",
+      "duration_seconds": 0.0
+    }
+  },
+  "waf": null,
+  "page_is_representative": true,
+  "errors": [],
+  "errors_count": 0,
+  "deduplicated_count": 0,
+  "summary": {
+    "critical": 3,
+    "high": 5,
+    "medium": 7,
+    "low": 12,
+    "info": 0
+  },
+  "score": 0,
+  "raw_score": -118.0,
+  "grade": "F",
+  "grade_reliable": true,
+  "coverage_note": null,
+  "metrics": {
+    "http_requests": 10,
+    "cache_hits": 7,
+    "modules_executed": 5,
+    "errors": [],
+    "base_url_gets": 1,
+    "cache_reads": 4
+  }
+}
