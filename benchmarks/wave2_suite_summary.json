@@ -1,0 +1,1589 @@
+[
+  {
+    "key": "mutillidae",
+    "name": "OWASP Mutillidae II (Unauthenticated PHP/MySQL SSR)",
+    "image": "citizenstig/nowasp:latest",
+    "scan_url": "http://172.19.0.1:8083",
+    "target_ports_expected": [
+      8083
+    ],
+    "started_utc": "2026-12-25T06:15:43.313777+00:00",
+    "image_id": "sha256:8bf6f283163bbc269ccfff513e4a06776325cb4957f683df9edd4ab98c6966de [\"citizenstig/nowasp@sha256:8bf6f283163bbc269ccfff513e4a06776325cb4957f683df9edd4ab98c6966de\"]",
+    "container_id": "ce2497b9de72",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Date": "Fri, 25 Dec 2026 06:15:51 GMT",
+        "Server": "Apache/2.4.7 (Ubuntu)",
+        "X-Powered-By": "PHP/5.5.9-1ubuntu4.25",
+        "Set-Cookie": "PHPSESSID=bv6nj6uvq34vt5hcotalevum33; path=/",
+        "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+        "Cache-Control": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+        "Pragma": "no-cache",
+        "Vary": "Accept-Encoding",
+        "Content-Length": "3330",
+        "Connection": "close",
+        "Content-Type": "text/html"
+      },
+      "body_len": 3330
+    },
+    "pre_scan_challenges": {
+      "note": "No built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798179363_cb11c8",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T06:22:58.098554+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 426.2,
+      "stage_durations_seconds": {
+        "nmap": 32.89,
+        "post_nmap": 41.97,
+        "whatweb": 15.53,
+        "httpx": 11.69,
+        "post_httpx": 17.62,
+        "katana": 24.54,
+        "post_katana": 76.82,
+        "dirsearch": 46.21,
+        "post_dirsearch": 83.32,
+        "secretfinder": 11.91,
+        "post_secretfinder": null,
+        "post_recon": 34.26,
+        "merge": 3.2
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 8549,
+        "completion_tokens": 1818,
+        "total_tokens": 10367,
+        "cached_prompt_tokens": 25
+      }
+    },
+    "counts": {
+      "services": 6,
+      "web_technologies": 6,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 590,
+      "urls_with_params": 441,
+      "forms": 20,
+      "unique_params": 78,
+      "hidden_interesting_paths": 80,
+      "pii_sensitive_endpoints": 40,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "4 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 6,
+      "target_container_ports": [
+        {
+          "port": 8083,
+          "service": "http",
+          "product": "apache",
+          "version": "2.4.7",
+          "raw_version": "Apache httpd 2.4.7"
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": []
+    },
+    "url_origin_audit": {
+      "total_crawled": 200,
+      "same_origin_count": 125,
+      "external_count": 75,
+      "external_hosts_top10": {
+        "www.youtube.com": 12,
+        "www.owasp.org": 10,
+        "www.w3.org": 8,
+        "localhost": 6,
+        "www.paypal.com": 2,
+        "www.dynamicdrive.com": 2,
+        "blog.portswigger.net": 2,
+        "sourceforge.net": 2,
+        "bugs.jquery.com": 2,
+        "developer.mozilla.org": 2
+      },
+      "same_origin_sample": [
+        "http://172.19.0.1:8083",
+        "http://172.19.0.1:8083/database-offline.php",
+        "http://172.19.0.1:8083/includes/database-config.php",
+        "http://172.19.0.1:8083/mutillidae/classes/MySQLHandler.php",
+        "http://172.19.0.1:8083/styles/global-styles.css",
+        "http://172.19.0.1:8083/set-up-database.php",
+        "http://172.19.0.1:8083/index.php",
+        "http://172.19.0.1:8083/index.php?page=home.php&popUpNotificationCode=HPH0",
+        "http://172.19.0.1:8083/index.php?page=login.php",
+        "http://172.19.0.1:8083/index.php?do=toggle-hints&page=/app/home.php",
+        "http://172.19.0.1:8083/index.php?do=toggle-bubble-hints&page=/app/home.php",
+        "http://172.19.0.1:8083/index.php?do=toggle-security&page=/app/home.php",
+        "http://172.19.0.1:8083/index.php?do=toggle-enforce-ssl&page=/app/home.php",
+        "http://172.19.0.1:8083/index.php?page=show-log.php",
+        "http://172.19.0.1:8083/index.php?page=captured-data.php",
+        "http://172.19.0.1:8083/index.php?page=user-info.php",
+        "http://172.19.0.1:8083/index.php?page=add-to-your-blog.php",
+        "http://172.19.0.1:8083/index.php?page=register.php",
+        "http://172.19.0.1:8083/index.php?page=sqlmap-targets.php",
+        "http://172.19.0.1:8083/index.php?page=view-someones-blog.php",
+        "http://172.19.0.1:8083/index.php?page=pen-test-tool-lookup.php",
+        "http://172.19.0.1:8083/index.php?page=pen-test-tool-lookup-ajax.php",
+        "http://172.19.0.1:8083/index.php?page=dns-lookup.php",
+        "http://172.19.0.1:8083/index.php?page=document-viewer.php&PathToDocument=documentation/how-to-access-Mutillidae-over-Virtual-Box-network.php",
+        "http://172.19.0.1:8083/index.php?page=capture-data.php"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Apache",
+        "version": "2.4.7",
+        "version_raw": "2.4.7",
+        "version_known": true
+      },
+      {
+        "name": "Cookies",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "PHP",
+        "version": "5.5.9",
+        "version_raw": "5.5.9-1ubuntu4.25",
+        "version_known": true
+      },
+      {
+        "name": "RedirectLocation",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Apache",
+        "version": "2.4.7",
+        "version_raw": "2.4.7",
+        "version_known": true
+      },
+      {
+        "name": "PHP",
+        "version": "5.5.9",
+        "version_raw": "5.5.9-1ubuntu4.25",
+        "version_known": true
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:8083",
+        "status_code": 200,
+        "title": "Database Offline",
+        "technologies": [
+          "Apache HTTP Server:2.4.7",
+          "PHP:5.5.9",
+          "Ubuntu",
+          "bun"
+        ],
+        "content_length": 3339
+      }
+    ],
+    "forms": [
+      {
+        "url": "http://172.19.0.1:8083/database-offline.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "database-offline-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8083/index.php",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "page",
+          "csrf-token",
+          "choice",
+          "initials",
+          "user-poll-php-submit-button",
+          "PathToDocument",
+          "document-viewer-php-submit-button"
+        ]
+      },
+      {
+        "url": "https://www.paypal.com/cgi-bin/webscr",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "cmd",
+          "hosted_button_id",
+          "submit"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8083/index.php?page=user-info.php",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "page",
+          "username",
+          "password",
+          "user-info-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8083/index.php?page=pen-test-tool-lookup-ajax.php",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "ToolID",
+          "pen-test-tool-lookup-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8083/index.php?page=user-info-xpath.php",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "page",
+          "username",
+          "password",
+          "user-info-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8083/index.php?page=password-generator.php&username=anonymous",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "password-generator-php-submit-button"
+        ]
+      }
+    ],
+    "hidden_paths_summary": {
+      "total_paths": 80,
+      "interesting_count": 80,
+      "sensitive_count": 30,
+      "interesting_sample": [
+        "/.git/description",
+        "/.git/branches/",
+        "/.git/",
+        "/.git",
+        "/.git/hooks/",
+        "/.git/HEAD",
+        "/.git/config",
+        "/.git/index",
+        "/.git/info/",
+        "/.git/info/exclude",
+        "/.git/logs/",
+        "/.git/logs/HEAD",
+        "/.git/logs/refs/heads",
+        "/.git/logs/refs",
+        "/.git/logs/refs/heads/master",
+        "/.git/logs/refs/remotes",
+        "/.git/logs/refs/remotes/origin",
+        "/.git/logs/refs/remotes/origin/HEAD",
+        "/.git/packed-refs",
+        "/.git/refs/",
+        "/.git/objects/",
+        "/.git/refs/heads",
+        "/.git/refs/heads/master",
+        "/.git/refs/remotes",
+        "/.git/refs/remotes/origin/HEAD"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 7,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 23,
+      "sqli": 24,
+      "xss": 15,
+      "ssrf": 0,
+      "path_traversal_lfi": 20,
+      "cmd_injection_ssti": 1,
+      "file_upload": 0,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 40,
+      "pii_and_sensitive_endpoints": 40,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 7
+    },
+    "external_origin_classifier_fps": {
+      "idor": [
+        "https://www.paypal.com/cgi-bin/webscr",
+        "http://blog.portswigger.net/2015/02/prssi.html",
+        "http://www.thespanner.co.uk/2014/03/21/rpo/",
+        "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd",
+        "http://weblogs.java.net/blog/driscoll/archive/2009/09/08/eval-javascript-global-context",
+        "http://bugs.jquery.com/ticket/12282",
+        "http://blindsignals.com/index.php/2009/07/jquery-delay/",
+        "http://fluidproject.org/blog/2008/01/09/getting-setting-and-removing-tabindex-values-with-javascript/",
+        "http://www.w3.org/TR/2003/WD-DOM-Level-3-Events-20030331/ecma-script-binding.html",
+        "http://www.w3.org/TR/2011/REC-css3-selectors-20110929/",
+        "http://bugs.jquery.com/ticket/12359",
+        "http://erik.eae.net/archives/2007/07/27/18.54.15/",
+        "https://github.com/jquery/jquery/pull/764",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=649285",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=491668",
+        "https://bugs.webkit.org/show_bug.cgi?id=29084",
+        "http://www.w3.org/2001/XMLSchema-instance&quot",
+        "http://www.w3.org/2001/XMLSchema&quot",
+        "http://sourceforge.net/projects/mutillidae/files/mutillidae-project/"
+      ],
+      "sqli": [
+        "https://www.paypal.com/cgi-bin/webscr",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=649285",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=491668",
+        "https://bugs.webkit.org/show_bug.cgi?id=29084"
+      ],
+      "cmd_injection_ssti": [
+        "https://www.paypal.com/cgi-bin/webscr"
+      ]
+    },
+    "graph_seed_counts": {
+      "nodes": 191,
+      "edges": 297,
+      "node_labels": {
+        "Host": 1,
+        "Service": 6,
+        "WebApp": 1,
+        "Technology": 4,
+        "LiveURL": 1,
+        "Endpoint": 100,
+        "Parameter": 28,
+        "HiddenPath": 50
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "dvga",
+    "name": "DVGA — Damn Vulnerable GraphQL Application (Python/Flask/Graphene)",
+    "image": "dolevf/dvga:latest",
+    "scan_url": "http://172.19.0.1:5013",
+    "target_ports_expected": [
+      5013
+    ],
+    "started_utc": "2026-12-25T06:23:00.267214+00:00",
+    "image_id": "sha256:040aa33c199d99f3380c9ff9a1ee5d725e9abca7b189c63a35a2a73bda79c957 [\"dolevf/dvga@sha256:040aa33c199d99f3380c9ff9a1ee5d725e9abca7b189c63a35a2a73bda79c957\"]",
+    "container_id": "09ebf4438e10",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "8136",
+        "Set-Cookie": "env=graphiql:disable; Path=/",
+        "Date": "Fri, 25 Dec 2026 06:23:04 GMT"
+      },
+      "body_len": 8136
+    },
+    "pre_scan_challenges": {
+      "note": "No built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798179791_dc2adb",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T06:27:26.726286+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 261.8,
+      "stage_durations_seconds": {
+        "nmap": 32.19,
+        "post_nmap": 37.24,
+        "whatweb": 13.39,
+        "httpx": 10.85,
+        "post_httpx": 19.95,
+        "katana": 19.77,
+        "post_katana": 10.43,
+        "dirsearch": 61.82,
+        "post_dirsearch": 12.28,
+        "secretfinder": 7.74,
+        "post_secretfinder": null,
+        "post_recon": 21.7,
+        "merge": 2.76
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 2167,
+        "completion_tokens": 742,
+        "total_tokens": 2909,
+        "cached_prompt_tokens": 449
+      }
+    },
+    "counts": {
+      "services": 5,
+      "web_technologies": 5,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 21,
+      "urls_with_params": 0,
+      "forms": 0,
+      "unique_params": 0,
+      "hidden_interesting_paths": 2,
+      "pii_sensitive_endpoints": 0,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "4 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 5,
+      "target_container_ports": [],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": []
+    },
+    "url_origin_audit": {
+      "total_crawled": 21,
+      "same_origin_count": 21,
+      "external_count": 0,
+      "external_hosts_top10": {},
+      "same_origin_sample": [
+        "http://172.19.0.1:5013",
+        "http://172.19.0.1:5013/static/bootstrap/js/bootstrap.bundle.min.js",
+        "http://172.19.0.1:5013/static/extra.css",
+        "http://172.19.0.1:5013/solutions",
+        "http://172.19.0.1:5013/start_over",
+        "http://172.19.0.1:5013/static/jquery/jquery.min.js",
+        "http://172.19.0.1:5013/about",
+        "http://172.19.0.1:5013/static/jquery/graphql.js",
+        "http://172.19.0.1:5013/static/simple-sidebar.css",
+        "http://172.19.0.1:5013/static/all.css",
+        "http://172.19.0.1:5013/static/bootstrap/css/bootstrap.min.css",
+        "http://172.19.0.1:5013/difficulty/easy",
+        "http://172.19.0.1:5013/difficulty/hard",
+        "http://172.19.0.1:5013/static/bootstrap/js/Popper.js",
+        "http://172.19.0.1:5013/audit",
+        "http://172.19.0.1:5013/",
+        "http://172.19.0.1:5013/import_paste",
+        "http://172.19.0.1:5013/upload_paste",
+        "http://172.19.0.1:5013/create_paste",
+        "http://172.19.0.1:5013/public_pastes",
+        "http://172.19.0.1:5013/my_pastes"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Bootstrap",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Cookies",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Email",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "JQuery",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Meta-Author",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:5013",
+        "status_code": 200,
+        "title": "Damn Vulnerable GraphQL Application",
+        "technologies": [
+          "Bootstrap",
+          "jQuery"
+        ],
+        "content_length": 8136
+      }
+    ],
+    "forms": [],
+    "hidden_paths_summary": {
+      "total_paths": 2,
+      "interesting_count": 2,
+      "sensitive_count": 0,
+      "interesting_sample": [
+        "/about",
+        "/solutions"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 3,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 0,
+      "sqli": 0,
+      "xss": 0,
+      "ssrf": 0,
+      "path_traversal_lfi": 0,
+      "cmd_injection_ssti": 0,
+      "file_upload": 1,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 2,
+      "pii_and_sensitive_endpoints": 0,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {},
+    "graph_seed_counts": {
+      "nodes": 36,
+      "edges": 35,
+      "node_labels": {
+        "Host": 1,
+        "Service": 5,
+        "WebApp": 1,
+        "Technology": 5,
+        "LiveURL": 1,
+        "Endpoint": 21,
+        "HiddenPath": 2
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "dvna",
+    "name": "Appsecco DVNA — Damn Vulnerable NodeJS App (Express/EJS SSR)",
+    "image": "appsecco/dvna:sqlite",
+    "scan_url": "http://172.19.0.1:9095",
+    "target_ports_expected": [
+      9095
+    ],
+    "started_utc": "2026-12-25T06:27:28.232281+00:00",
+    "image_id": "sha256:2657051b73ac8f879d3a3b419b4618d98e4596a0fe27f8e91582c403541ef1b0 [\"appsecco/dvna@sha256:2657051b73ac8f879d3a3b419b4618d98e4596a0fe27f8e91582c403541ef1b0\"]",
+    "container_id": "f166eb53aa42",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "X-Powered-By": "Express",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "4421",
+        "ETag": "W/\"1145-Pd9YR/8cvt7V3WtlCSj+YKKO/E0\"",
+        "set-cookie": "connect.sid=s%3A_IoWP6-bdMsYjXYj0Cr9QuQHLbaS5Ei_.BLUjuywiYBdqZaZIU8OiJzV4IM3gkCriKomryoRvFZM; Path=/; HttpOnly",
+        "Date": "Fri, 25 Dec 2026 06:27:30 GMT",
+        "Connection": "close"
+      },
+      "body_len": 4421
+    },
+    "pre_scan_challenges": {
+      "note": "No built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798180056_920e4e",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T06:32:10.845697+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 280.1,
+      "stage_durations_seconds": {
+        "nmap": 31.87,
+        "post_nmap": 34.86,
+        "whatweb": 14.97,
+        "httpx": 10.6,
+        "post_httpx": 15.75,
+        "katana": 19.38,
+        "post_katana": 22.96,
+        "dirsearch": 63.6,
+        "post_dirsearch": 12.32,
+        "secretfinder": 8.27,
+        "post_secretfinder": null,
+        "post_recon": 32.07,
+        "merge": 2.57
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 2911,
+        "completion_tokens": 929,
+        "total_tokens": 3840,
+        "cached_prompt_tokens": 1001
+      }
+    },
+    "counts": {
+      "services": 5,
+      "web_technologies": 6,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 16,
+      "urls_with_params": 0,
+      "forms": 3,
+      "unique_params": 6,
+      "hidden_interesting_paths": 5,
+      "pii_sensitive_endpoints": 0,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "4 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 5,
+      "target_container_ports": [],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": []
+    },
+    "url_origin_audit": {
+      "total_crawled": 16,
+      "same_origin_count": 16,
+      "external_count": 0,
+      "external_hosts_top10": {},
+      "same_origin_sample": [
+        "http://172.19.0.1:9095",
+        "http://172.19.0.1:9095/login",
+        "http://172.19.0.1:9095/forgotpw",
+        "http://172.19.0.1:9095/forgotpw",
+        "http://172.19.0.1:9095/register",
+        "http://172.19.0.1:9095/register",
+        "http://172.19.0.1:9095/assets/showdown.min.js",
+        "http://172.19.0.1:9095/assets/fa/css/font-awesome.min.css",
+        "http://172.19.0.1:9095/assets/jquery-3.2.1.min.js",
+        "http://172.19.0.1:9095/assets/'+c+'",
+        "http://172.19.0.1:9095/assets/'+f+'",
+        "http://172.19.0.1:9095/assets/g",
+        "http://172.19.0.1:9095/assets/i.test",
+        "http://172.19.0.1:9095/assets/i",
+        "http://172.19.0.1:9095/assets/%27+b.ghMentionsLink.replace%28/%5C%7Bu%7D/g,g%29+%27",
+        "http://172.19.0.1:9095/assets/'+g+'"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Cookies",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "HttpOnly",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "RedirectLocation",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      },
+      {
+        "name": "Bootstrap",
+        "version": "3.3.7",
+        "version_raw": "3.3.7",
+        "version_known": true
+      },
+      {
+        "name": "JQuery",
+        "version": "3.2.1",
+        "version_raw": "3.2.1",
+        "version_known": true
+      },
+      {
+        "name": "PasswordField",
+        "version": "",
+        "version_raw": "",
+        "version_known": false
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:9095",
+        "status_code": 200,
+        "title": "Damn Vulnerable NodeJS Application",
+        "technologies": [
+          "Bootstrap:3.3.7",
+          "BootstrapCDN:3.3.7",
+          "Cloudflare",
+          "Express",
+          "Node.js",
+          "Showdown",
+          "cdnjs",
+          "jQuery:3.2.1"
+        ],
+        "content_length": 4421
+      }
+    ],
+    "forms": [
+      {
+        "url": "http://172.19.0.1:9095/login",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:9095/forgotpw",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "login"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:9095/register",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "name",
+          "username",
+          "email",
+          "password",
+          "cpassword"
+        ]
+      }
+    ],
+    "hidden_paths_summary": {
+      "total_paths": 5,
+      "interesting_count": 5,
+      "sensitive_count": 1,
+      "interesting_sample": [
+        "/app",
+        "/assets",
+        "/login",
+        "/logout",
+        "/register"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 2,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 0,
+      "sqli": 3,
+      "xss": 3,
+      "ssrf": 0,
+      "path_traversal_lfi": 0,
+      "cmd_injection_ssti": 0,
+      "file_upload": 0,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 5,
+      "pii_and_sensitive_endpoints": 0,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {},
+    "graph_seed_counts": {
+      "nodes": 41,
+      "edges": 42,
+      "node_labels": {
+        "Host": 1,
+        "Service": 5,
+        "WebApp": 1,
+        "Technology": 6,
+        "LiveURL": 1,
+        "Endpoint": 16,
+        "Parameter": 6,
+        "HiddenPath": 5
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "httpd_2449",
+    "name": "Vulhub Apache HTTPD 2.4.49 (Real CVE-2021-41773)",
+    "image": "vulhub/httpd:2.4.49",
+    "scan_url": "http://172.19.0.1:8084",
+    "target_ports_expected": [
+      8084
+    ],
+    "started_utc": "2026-12-25T06:32:12.546177+00:00",
+    "image_id": "sha256:a6c32432b1ed40818488e238769e962a4151ef3b74b54416d9d5d396ba8cab5f [\"vulhub/httpd@sha256:a6c32432b1ed40818488e238769e962a4151ef3b74b54416d9d5d396ba8cab5f\"]",
+    "container_id": "0ccb4daf9162",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Date": "Fri, 25 Dec 2026 06:32:14 GMT",
+        "Server": "Apache/2.4.49 (Unix)",
+        "Last-Modified": "Mon, 11 Jun 2007 18:53:14 GMT",
+        "ETag": "\"2d-432a5e4a73a80\"",
+        "Accept-Ranges": "bytes",
+        "Content-Length": "45",
+        "Connection": "close",
+        "Content-Type": "text/html"
+      },
+      "body_len": 45
+    },
+    "pre_scan_challenges": {
+      "note": "No built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798180340_035448",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T06:36:14.412848+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 239.43,
+      "stage_durations_seconds": {
+        "nmap": 31.97,
+        "post_nmap": 34.72,
+        "whatweb": 12.89,
+        "httpx": 11.85,
+        "post_httpx": 15.33,
+        "katana": 17.92,
+        "post_katana": 8.69,
+        "dirsearch": 41.83,
+        "post_dirsearch": 13.4,
+        "secretfinder": 7.07,
+        "post_secretfinder": null,
+        "post_recon": 29.78,
+        "merge": 2.59
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 2110,
+        "completion_tokens": 782,
+        "total_tokens": 2892,
+        "cached_prompt_tokens": 449
+      }
+    },
+    "counts": {
+      "services": 6,
+      "web_technologies": 1,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 1,
+      "urls_with_params": 0,
+      "forms": 0,
+      "unique_params": 0,
+      "hidden_interesting_paths": 3,
+      "pii_sensitive_endpoints": 0,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "4 services without version (product-only CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 6,
+      "target_container_ports": [
+        {
+          "port": 8084,
+          "service": "http",
+          "product": "apache",
+          "version": "2.4.49",
+          "raw_version": "Apache httpd 2.4.49"
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": []
+    },
+    "url_origin_audit": {
+      "total_crawled": 1,
+      "same_origin_count": 1,
+      "external_count": 0,
+      "external_hosts_top10": {},
+      "same_origin_sample": [
+        "http://172.19.0.1:8084"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Apache",
+        "version": "2.4.49",
+        "version_raw": "2.4.49",
+        "version_known": true
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:8084",
+        "status_code": 200,
+        "title": "",
+        "technologies": [
+          "Apache HTTP Server:2.4.49",
+          "UNIX"
+        ],
+        "content_length": 45
+      }
+    ],
+    "forms": [],
+    "hidden_paths_summary": {
+      "total_paths": 3,
+      "interesting_count": 3,
+      "sensitive_count": 0,
+      "interesting_sample": [
+        "/cgi-bin/printenv",
+        "/cgi-bin/test-cgi",
+        "/index.html"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 0,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 0,
+      "sqli": 0,
+      "xss": 0,
+      "ssrf": 0,
+      "path_traversal_lfi": 0,
+      "cmd_injection_ssti": 0,
+      "file_upload": 0,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 3,
+      "pii_and_sensitive_endpoints": 0,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {},
+    "graph_seed_counts": {
+      "nodes": 14,
+      "edges": 13,
+      "node_labels": {
+        "Host": 1,
+        "Service": 6,
+        "WebApp": 1,
+        "Technology": 1,
+        "LiveURL": 1,
+        "Endpoint": 1,
+        "HiddenPath": 3
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  },
+  {
+    "key": "metasploitable2",
+    "name": "Metasploitable 2 (Multi-Service Legacy Linux — 15+ Services)",
+    "image": "tleemcjr/metasploitable2:latest",
+    "scan_url": "http://172.19.0.1:8085",
+    "target_ports_expected": [
+      2121,
+      2222,
+      2323,
+      8085,
+      8180,
+      3306,
+      5432,
+      5900
+    ],
+    "started_utc": "2026-12-25T06:36:16.084307+00:00",
+    "image_id": "sha256:e559450b37dccc1909eafa2df5b20bb052e1bd801246f4539a3ef183d5f7288a [\"tleemcjr/metasploitable2@sha256:e559450b37dccc1909eafa2df5b20bb052e1bd801246f4539a3ef183d5f7288a\"]",
+    "container_id": "de64cfe843cc",
+    "pre_scan_probe": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "Date": "Fri, 25 Dec 2026 06:36:24 GMT",
+        "Server": "Apache/2.2.8 (Ubuntu) DAV/2",
+        "X-Powered-By": "PHP/5.2.4-2ubuntu5.10",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked",
+        "Content-Type": "text/html"
+      },
+      "body_len": 891
+    },
+    "pre_scan_challenges": {
+      "note": "No built-in challenge scoreboard; fresh container started."
+    },
+    "run_id": "recon_1798180591_641c18",
+    "exit_code": 0,
+    "finished_utc": "2026-12-25T06:42:19.075105+00:00",
+    "container_post_state": "running exit=0 oom=false",
+    "timing_and_tokens": {
+      "wall_clock_seconds": 354.27,
+      "stage_durations_seconds": {
+        "nmap": 31.81,
+        "post_nmap": 37.97,
+        "whatweb": 12.9,
+        "httpx": 10.85,
+        "post_httpx": 21.86,
+        "katana": 26.95,
+        "post_katana": 94.11,
+        "dirsearch": 42.2,
+        "post_dirsearch": 19.04,
+        "secretfinder": 8.43,
+        "post_secretfinder": null,
+        "post_recon": 34.39,
+        "merge": 2.76
+      },
+      "decision_token_usage": {
+        "decision_calls_logged": 5,
+        "prompt_tokens": 7194,
+        "completion_tokens": 1555,
+        "total_tokens": 8749,
+        "cached_prompt_tokens": 749
+      }
+    },
+    "counts": {
+      "services": 13,
+      "web_technologies": 3,
+      "subdomains": 0,
+      "sensitive_subdomains": 0,
+      "live_urls": 1,
+      "crawled_urls": 1277,
+      "urls_with_params": 648,
+      "forms": 77,
+      "unique_params": 110,
+      "hidden_interesting_paths": 16,
+      "pii_sensitive_endpoints": 19,
+      "js_secrets": 0,
+      "exposed_secrets": 0,
+      "san_domains": 0
+    },
+    "artifact_status": {
+      "nmap": "success",
+      "whatweb": "success",
+      "subfinder": "skipped",
+      "httpx": "success",
+      "katana": "success",
+      "dirsearch": "success",
+      "secretfinder": "success"
+    },
+    "validation": {
+      "errors": [],
+      "warnings": [
+        "subfinder skipped (no passive domain)",
+        "6 services without version (product-only CVE matching)",
+        "1 services with version range (interval CVE matching)"
+      ],
+      "overall": "success_with_warnings"
+    },
+    "ports_audit": {
+      "total_nmap_open": 13,
+      "target_container_ports": [
+        {
+          "port": 2121,
+          "service": "ftp",
+          "product": "vsftpd",
+          "version": "2.3.4",
+          "raw_version": "vsftpd 2.3.4"
+        },
+        {
+          "port": 2222,
+          "service": "ssh",
+          "product": "openssh",
+          "version": "4.7p1",
+          "raw_version": "OpenSSH 4.7p1 Debian 8ubuntu1"
+        },
+        {
+          "port": 2323,
+          "service": "telnet",
+          "product": "linux",
+          "version": "",
+          "raw_version": "Linux telnetd"
+        },
+        {
+          "port": 3306,
+          "service": "mysql",
+          "product": "mysql",
+          "version": "5.0.51a",
+          "raw_version": "MySQL 5.0.51a-3ubuntu5"
+        },
+        {
+          "port": 5432,
+          "service": "postgresql",
+          "product": "postgresql",
+          "version": "",
+          "raw_version": "PostgreSQL DB 8.3.0 - 8.3.7"
+        },
+        {
+          "port": 5900,
+          "service": "vnc",
+          "product": "vnc",
+          "version": "",
+          "raw_version": "VNC"
+        },
+        {
+          "port": 8085,
+          "service": "http",
+          "product": "apache",
+          "version": "2.2.8",
+          "raw_version": "Apache httpd 2.2.8"
+        },
+        {
+          "port": 8180,
+          "service": "http",
+          "product": "apache",
+          "version": "1.1",
+          "raw_version": "Apache Tomcat/Coyote JSP engine 1.1"
+        }
+      ],
+      "windows_host_bleed_ports": [
+        135,
+        139,
+        445,
+        2179,
+        5357
+      ],
+      "other_ports": []
+    },
+    "url_origin_audit": {
+      "total_crawled": 200,
+      "same_origin_count": 149,
+      "external_count": 51,
+      "external_hosts_top10": {
+        "www.owasp.org": 16,
+        "localhost": 7,
+        "www.irongeek.com": 4,
+        "www.textfiles.com": 4,
+        "rdap.arin.net": 3,
+        "addons.mozilla.org": 2,
+        "www.w3.org": 2,
+        "www.arin.net": 2,
+        "en.wikipedia.org": 1,
+        "samurai.inguardians.com": 1
+      },
+      "same_origin_sample": [
+        "http://172.19.0.1:8085",
+        "http://172.19.0.1:8085/dav/",
+        "http://172.19.0.1:8085/dav/?C=N;O=D",
+        "http://172.19.0.1:8085/dav/?C=M;O=A",
+        "http://172.19.0.1:8085/dav/?C=S;O=A",
+        "http://172.19.0.1:8085/dav/?C=D;O=A",
+        "http://172.19.0.1:8085/twiki/",
+        "http://172.19.0.1:8085/dvwa/",
+        "http://172.19.0.1:8085/dvwa/login.php",
+        "http://172.19.0.1:8085/phpMyAdmin/",
+        "http://172.19.0.1:8085/phpMyAdmin/index.php",
+        "http://172.19.0.1:8085/mutillidae/",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=home.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=login.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?do=toggle-hints&page=home.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?do=toggle-security&page=home.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=show-log.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=captured-data.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=credits.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=user-info.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=register.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=view-someones-blog.php",
+        "http://172.19.0.1:8085/mutillidae/?page=add-to-your-blog.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=site-footer-xss-discussion.php",
+        "http://172.19.0.1:8085/mutillidae/index.php?page=html5-storage.php"
+      ]
+    },
+    "web_technologies": [
+      {
+        "name": "Apache",
+        "version": "2.2.8",
+        "version_raw": "2.2.8",
+        "version_known": true
+      },
+      {
+        "name": "PHP",
+        "version": "5.2.4",
+        "version_raw": "5.2.4-2ubuntu5.10",
+        "version_known": true
+      },
+      {
+        "name": "WebDAV",
+        "version": "2",
+        "version_raw": "2",
+        "version_known": true
+      }
+    ],
+    "live_urls": [
+      {
+        "url": "http://172.19.0.1:8085",
+        "status_code": 200,
+        "title": "Metasploitable2 - Linux",
+        "technologies": [
+          "Apache HTTP Server:2.2.8",
+          "PHP:5.2.4",
+          "Ubuntu",
+          "bun",
+          "mod_dav:2"
+        ],
+        "content_length": 891
+      }
+    ],
+    "forms": [
+      {
+        "url": "http://172.19.0.1:8085/dvwa/login.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password",
+          "Login"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/phpMyAdmin/index.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "phpMyAdmin",
+          "db",
+          "table",
+          "lang",
+          "convcharset",
+          "token",
+          "pma_username",
+          "pma_password",
+          "server"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=password-generator.php&username=anonymous",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "password-generator-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=source-viewer.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "page",
+          "phpfile",
+          "source-file-viewer-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "page",
+          "choice",
+          "initials",
+          "user-poll-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/source-viewer.php/index.php?page=source-viewer.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "page",
+          "phpfile",
+          "source-file-viewer-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=add-to-your-blog.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "csrf-token",
+          "blog_entry",
+          "add-to-your-blog-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=user-info.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "page",
+          "username",
+          "password",
+          "user-info-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=login.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password",
+          "login-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=text-file-viewer.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "textfile",
+          "text-file-viewer-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=view-someones-blog.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "author",
+          "view-someones-blog-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=pen-test-tool-lookup.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "ToolID"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=register.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "username",
+          "password",
+          "confirm_password",
+          "my_signature",
+          "register-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=set-background-color.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "background_color",
+          "set-background-color-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?do=toggle-security&page=password-generator.php",
+        "method": "GET",
+        "technologies": [],
+        "fields": [
+          "password-generator-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=dns-lookup.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "target_host",
+          "dns-lookup-php-submit-button"
+        ]
+      },
+      {
+        "url": "http://172.19.0.1:8085/mutillidae/index.php?page=html5-storage.php",
+        "method": "POST",
+        "technologies": [],
+        "fields": [
+          "DOMStorageKey",
+          "DOMStorageItem",
+          "SessionStorageType"
+        ]
+      }
+    ],
+    "hidden_paths_summary": {
+      "total_paths": 16,
+      "interesting_count": 16,
+      "sensitive_count": 3,
+      "interesting_sample": [
+        "/cgi-bin/",
+        "/dvwa/",
+        "/doc/",
+        "/index",
+        "/index.php",
+        "/index.php/login/",
+        "/mutillidae/",
+        "/phpinfo",
+        "/phpinfo.php",
+        "/phpMyAdmin",
+        "/phpMyAdmin/",
+        "/phpMyAdmin/index.php",
+        "/server-status",
+        "/test",
+        "/test/",
+        "/tikiwiki"
+      ]
+    },
+    "dirsearch_waf_403_filtered": 0,
+    "secretfinder_audit": {
+      "retained_count": 0,
+      "filtered_noise_count": 0,
+      "secret_types": {},
+      "retained_samples": []
+    },
+    "web_attack_targets_counts": {
+      "idor": 8,
+      "sqli": 30,
+      "xss": 30,
+      "ssrf": 0,
+      "path_traversal_lfi": 20,
+      "cmd_injection_ssti": 20,
+      "file_upload": 1,
+      "business_logic": 0,
+      "sensitive_exposure_privesc": 26,
+      "pii_and_sensitive_endpoints": 19,
+      "auth_jwt_tokens": 0,
+      "cors_targets": 1
+    },
+    "external_origin_classifier_fps": {
+      "idor": [
+        "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd",
+        "http://www.w3.org/1999/xhtml"
+      ],
+      "sqli": [
+        "http://TWiki.org/cgi-bin/passwd/TWiki/WebHome",
+        "http://TWiki.org/cgi-bin/passwd/Main/WebHome",
+        "http://TWiki.org/cgi-bin/manage/TWiki/ManagingWebs"
+      ]
+    },
+    "graph_seed_counts": {
+      "nodes": 166,
+      "edges": 308,
+      "node_labels": {
+        "Host": 1,
+        "Service": 13,
+        "WebApp": 1,
+        "Technology": 3,
+        "LiveURL": 1,
+        "Endpoint": 100,
+        "Parameter": 31,
+        "HiddenPath": 16
+      }
+    },
+    "llm_decisions_summary": {
+      "post_triage": "skipped",
+      "post_nmap": "ok",
+      "post_httpx": "ok",
+      "post_katana": "ok",
+      "post_dirsearch": "ok",
+      "post_secretfinder": "skipped",
+      "post_recon": "ok"
+    },
+    "status": "completed"
+  }
+]
